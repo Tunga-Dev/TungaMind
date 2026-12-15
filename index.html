@@ -328,12 +328,14 @@
   #fontWarn .fwTip{font-size:13px;color:var(--muted)}
   #fontWarn button:disabled{opacity:.55}
   html.night #fontWarn .abox{background:#1f242c}
-  #inkInfo{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(0,0,0,.55);padding:14px}
-  #inkInfo.show{display:grid}
-  #inkInfo .abox{width:min(440px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px 20px;color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.4)}
-  #inkInfo h2{margin:0 0 10px;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:20px}
-  #inkInfo p{margin:0 0 10px;line-height:1.5;font-size:15px}
-  html.night #inkInfo .abox{background:#1f242c}
+  #inkInfo,#repInfo{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(0,0,0,.55);padding:14px}
+  #inkInfo.show,#repInfo.show{display:grid}
+  #inkInfo .abox,#repInfo .abox{width:min(440px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px 20px;color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  #inkInfo h2,#repInfo h2{margin:0 0 10px;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:20px}
+  #inkInfo p,#repInfo p{margin:0 0 10px;line-height:1.5;font-size:15px}
+  html.night #inkInfo .abox,html.night #repInfo .abox{background:#1f242c}
+  #repInfo textarea{width:100%;min-height:110px;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);font:15px/1.4 system-ui,sans-serif;background:transparent;color:inherit;resize:vertical}
+  #repInfo .seg{justify-content:center;margin-bottom:10px}
   .stabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(60,45,20,.08);margin:0 0 6px}
   .stabs button{flex:1;height:42px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:15px;font-weight:600;cursor:pointer}
   .stabs button.on{background:var(--accent,#4f9dff);color:#fff}
@@ -347,9 +349,9 @@
   .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(60,45,20,.1)}
   .srow>span{font-size:15px}
-  .seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(60,45,20,.08)}
-  .seg button{height:38px;min-width:58px;padding:0 10px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;transition:background-color .12s,color .12s}
-  .seg button.on{background:var(--accent,#4f9dff);color:#fff;font-weight:700}
+  .seg,.segs{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(60,45,20,.08)}
+  .seg button,.segs button{height:38px;min-width:58px;padding:0 10px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;transition:background-color .12s,color .12s}
+  .seg button.on,.segs button.on{background:var(--accent,#4f9dff);color:#fff;font-weight:700}
   .shint{font-size:12.5px;line-height:1.6;color:var(--muted);margin:10px 0 14px}
   .sbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
   .sbtns .btn{height:46px;padding:0 16px}
@@ -533,7 +535,6 @@
   <input type="file" id="file" accept="application/pdf,image/*" multiple hidden>
 </div>
 
-<button id="slideMode" type="button" aria-label="Sürgü modu" title="Sürgü modu: tüm sayfalar / tek sayfa"></button>
 <div id="slider" role="slider" aria-label="Sayfada gezin"><div id="thumb"></div></div>
 
 <div id="viewer">
@@ -560,7 +561,7 @@
   <h2>Ayarlar</h2>
   <div class="stabs" role="tablist"><button type="button" class="on" data-tab="gen" role="tab">Genel</button><button type="button" data-tab="adv" role="tab">Gelişmiş</button></div>
   <div class="spane on" data-pane="gen"><div class="srow"><span>Menü yeri</span><div class="seg" data-key="pos"><button data-v="tr">Sağ üst</button><button data-v="br">Sağ alt</button><button data-v="bl">Sol alt</button></div></div><div class="srow"><span>Tuş boyutu</span><div class="seg" data-key="size"><button data-v="s">Küçük</button><button data-v="m">Normal</button><button data-v="l">Büyük</button></div></div><div class="srow"><span>Tema</span><div class="seg" data-key="theme"><button data-v="light">Açık</button><button data-v="night">Gece</button></div></div><div class="srow"><span>Dil</span><div class="seg" data-key="lang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div><div class="srow"><span>Alt çubuk</span><div class="seg" data-key="dock"><button data-v="auto">Otomatik gizle</button><button data-v="on">Hep açık</button></div></div><div class="srow"><span>Ses efektleri</span><div class="seg" data-key="sound"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Ekran uyumasın</span><div class="seg" data-key="wake"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div></div>
-  <div class="spane" data-pane="adv"><div class="srow"><span>Mod</span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Sadece kalemle çiz</span><div class="seg" data-key="pen"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Kilit modu</span><div class="seg" data-key="lock"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Küçük sürgü alanı (sayfa)<small>Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.</small></span><div class="stepper" id="spanStep"><button type="button" id="spanMinus" aria-label="Azalt">&minus;</button><input id="spanInput" type="number" min="3" max="99" step="1" inputmode="numeric" value="3" aria-label="Sayfa sayısı"><button type="button" id="spanPlus" aria-label="Artır">+</button></div></div><div class="srow srowInk"><span>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em><small>Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.</small></span><div class="seg" data-key="ink"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div>
+  <div class="spane" data-pane="adv"><div class="srow"><span>Mod</span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Sadece kalemle çiz</span><div class="seg" data-key="pen"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Kilit modu</span><div class="seg" data-key="lock"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Küçük sürgü alanı (sayfa)<small>Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.</small></span><div class="stepper" id="spanStep"><button type="button" id="spanMinus" aria-label="Azalt">&minus;</button><input id="spanInput" type="number" min="3" max="99" step="1" inputmode="numeric" value="3" aria-label="Sayfa sayısı"><button type="button" id="spanPlus" aria-label="Artır">+</button></div></div><div class="srow"><span>PDF bölüm büyüklüğü (sayfa)<small>Büyük PDF'lerde her bölümde kaç sayfa olacağı.</small></span><div class="segs" id="sectSeg"><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button><button type="button" data-n="10">10</button></div></div><div class="srow srowInk"><span>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em><small>Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.</small></span><div class="seg" data-key="ink"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div>
   <div class="shint">
     <b>Tuş boyutu:</b> akıllı tahtada "Büyük", telefonda "Küçük" iyi olur.<br>
     <b>Kalite:</b> animasyonlar ve tahta resmi açık.<br>    <b>Performans:</b> animasyonlar ve tahta resmi kapalı, zayıf cihaz ve akıllı tahta için.<br>
@@ -569,7 +570,7 @@
     <b>Kilit modu:</b> tarayıcı yakınlaştırması (iki parmak, Ctrl+tekerlek, Ctrl +/-) ve sağ tık menüsü kapanır. Yakınlaştırma sadece sitedeki +/- tuşlarıyla olur.
   </div></div>
   <div class="imza">Tunga Mind</div>
-  <div class="sbtns"><button class="btn" id="setReset">Sıfırla</button><button class="btn big" id="setClose">Tamam</button></div>
+  <div class="sbtns"><button class="btn" id="repOpen">Sorun bildir</button><button class="btn" id="setReset">Sıfırla</button><button class="btn big" id="setClose">Tamam</button></div>
 </div></div>
 
 <div id="fontWarn" role="alertdialog" aria-modal="true" aria-label="Yazı tipi uyarısı"><div class="abox">
@@ -579,6 +580,13 @@
   <p id="fontWarnList"></p>
   <p class="fwTip">İpucu: sayfayı Ctrl+F5 ile yenilemek ve güncel bir Chrome kullanmak çoğu zaman düzeltir.</p>
   <div class="sbtns"><button class="btn big" id="fontWarnOk" disabled>Anladım (5)</button></div>
+</div></div>
+<div id="repInfo" aria-hidden="true"><div class="abox" role="dialog" aria-label="Sorun bildir">
+  <h2>Sorun bildir</h2>
+  <div class="segs" id="repType"><button type="button" data-v="Hata" class="on">Hata</button><button type="button" data-v="Öneri">Öneri</button></div>
+  <textarea id="repText" placeholder="Ne oldu? Kısaca yaz…" maxlength="1500"></textarea>
+  <p id="repNote" style="font-size:13px;opacity:.7;margin:8px 0 0"></p>
+  <div class="sbtns"><button class="btn" id="repCancel">Vazgeç</button><button class="btn big" id="repSend">Gönder</button></div>
 </div></div>
 <div id="inkInfo" aria-hidden="true"><div class="abox" role="dialog" aria-label="Deneysel Kalem Motoru">
   <h2>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em></h2>
@@ -912,12 +920,29 @@ async function loadFiles(files){
     mountPages(src.list, saved);
     if(oldDoc && oldDoc !== pdfDoc){ try{ oldDoc.destroy(); }catch(_){} }
     if(saved && saved.shapes.some(a => a.length)) toast('Bu dosyadaki önceki çizimler geri yüklendi');
-    else if(src.sectioned) toast('Büyük PDF: sayfalar 5’erli bölümlere ayrıldı');
+    else if(src.sectioned) toast('Büyük PDF: sayfalar ' + SECTION_PAGES + '’erli bölümlere ayrıldı');
     saveFiles();
   }catch(err){ toast('Dosya açılamadı: ' + (err.message || err)); }
 }
 
-const SECTION_PAGES = 5;               // bir bölümdeki sayfa sayısı
+let SECTION_PAGES = 8;                 // bir bölümdeki sayfa sayısı (Ayarlar: 5 / 8 / 10, varsayılan 8)
+try { const v = parseInt(localStorage.getItem('sectionPages'), 10); if([5,8,10].includes(v)) SECTION_PAGES = v; } catch(_) {}
+window.__getSectionPages = () => SECTION_PAGES;
+window.__setSectionPages = n => {      // açık PDF'te henüz yüklenmemiş bölümler de yeni büyüklüğe göre yeniden bölünür
+  n = [5,8,10].includes(+n) ? +n : 8;
+  SECTION_PAGES = n;
+  try { localStorage.setItem('sectionPages', n); } catch(_) {}
+  if(typeof pages !== 'undefined' && pdfDoc){
+    secBusy.clear();
+    pages.forEach(p => {
+      if(!p.stub || !p.src) return;
+      p.sec = Math.floor((p.src-1)/SECTION_PAGES);
+      const old = p.el.querySelector('.secCard'); if(old) old.remove();
+      p.el.append(stubCard(p));
+    });
+  }
+  return n;
+};
 const SECTION_MIN = 10;                // bundan fazla sayfalı PDF bölümlere ayrılır (küçükler eskisi gibi açılır)
 let pdfDoc = null, pdfTotal = 0;       // açık PDF (bölümler istenince bundan okunur)
 const secBusy = new Set();
@@ -928,7 +953,7 @@ async function pdfPages(file){
   const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer(), isEvalSupported: false}).promise;
   const list = [], sectioned = pdf.numPages > SECTION_MIN;
   if(sectioned){
-    // Büyük PDF: sayfalar 5'erli bölümlere ayrılır. Bölüm, "Bölümü yükle"ye basılana kadar açılmaz.
+    // Büyük PDF: sayfalar ayarlardaki büyüklükte (5/8/10) bölümlere ayrılır. Bölüm, "Bölümü yükle"ye basılana kadar açılmaz.
     const vp = (await pdf.getPage(1)).getViewport({scale:1}), stub = fakePage(vp.width, vp.height, paintStub);
     for(let n = 1; n <= pdf.numPages; n++)
       list.push({pg:stub, W:vp.width, H:vp.height, src:n, stub:true, sec:Math.floor((n-1)/SECTION_PAGES)});
@@ -1008,8 +1033,9 @@ async function loadSection(k){
   const doc = pdfDoc, setBtn = (p, txt, off) => { const b = p.el.querySelector('.secCard button'); if(b){ b.textContent = txt; b.disabled = off; } };
   todo.forEach(p => setBtn(p, 'Yükleniyor…', true));
   try{
-    for(const p of todo){
-      const pg = await doc.getPage(p.src);
+    const got = await Promise.all(todo.map(p => doc.getPage(p.src)));   // bölümün sayfaları birlikte istenir
+    for(let gi = 0; gi < todo.length; gi++){
+      const p = todo[gi], pg = got[gi];
       if(doc !== pdfDoc) return;                       // arada başka dosya açıldı
       if(!pages.includes(p)) continue;                 // sayfa silinmiş
       const vp = pg.getViewport({scale:1});
@@ -1024,7 +1050,7 @@ async function loadSection(k){
   }
   secBusy.delete(k);
   if(doc !== pdfDoc) return;
-  applyZoom(); pages.forEach((_, i) => render(i)); updateInfo();
+  applyZoom(); todo.forEach(p => { const i = pages.indexOf(p); if(i >= 0) render(i); }); updateInfo();
 }
 
 function resetAids(){ aids.ruler = aids.protractor = null; compass = pick = null; }
@@ -1305,14 +1331,13 @@ viewer.addEventListener('touchmove', e => {
 }, {passive:false});
 ['touchend','touchcancel'].forEach(ev => viewer.addEventListener(ev, e => { if(e.touches.length < 2) pinch = null; }));
 
-const slider = $('slider'), thumb = $('thumb'), slideBtn = $('slideMode');
-/* Sürgü modları: 'all' = tüm sayfalar boyunca (büyük sürgü)
-   'page' = küçük sürgü: bulunduğun yerin çevresinde sabit bir PENCERE (en az 3 sayfa).
+const slider = $('slider'), thumb = $('thumb');
+/* Sürgü: yalnızca küçük sürgü (büyük "tümü" sürgüsü kaldırıldı): bulunduğun yerin çevresinde sabit bir PENCERE (en az 3 sayfa).
    Düğme hep ortada bekler; sürükleyince pencere içinde gezer, bırakınca ortaya döner (yeni pencere o noktada açılır).
    Üst/alt kenara itersen pencere kendiliğinden ilerler, uzun dosyada ayrı büyük sürgüye gerek kalmaz. */
 const SPAN_MIN = 3;
-let slideMode = 'all', sliding = false, win = {start:0, D:1}, edgeRaf = 0, slideF = .5, slideOff = 0;
-try { if(localStorage.getItem('slideMode') === 'page') slideMode = 'page'; } catch(_) {}
+const slideMode = 'page';          // yalnızca küçük sürgü (büyük "tümü" sürgüsü kaldırıldı)
+let sliding = false, win = {start:0, D:1}, edgeRaf = 0, slideF = .5, slideOff = 0;
 let slideSpan = SPAN_MIN;
 try { slideSpan = Math.max(SPAN_MIN, Math.min(99, parseInt(localStorage.getItem('slideSpan'), 10) || SPAN_MIN)); } catch(_) {}
 const pageMode = () => slideMode === 'page' && pages.length && !focus;
@@ -1370,19 +1395,9 @@ slider.addEventListener('pointermove', e => { if(slider.hasPointerCapture(e.poin
   slider.classList.add('settle'); syncThumb();                       // bırakınca düğme ortaya döner
 }));
 function paintSlideMode(){
-  const one = slideMode === 'page';
-  slideBtn.classList.toggle('single', one); slider.classList.toggle('single', one);
-  slideBtn.innerHTML = (one ? `<b class="spanBadge">${slideSpan}</b>` : '') + (one
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>Sayfa'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="2" width="12" height="9" rx="1.5"/><rect x="6" y="13" width="12" height="9" rx="1.5"/></svg>Tümü');
-  slider.setAttribute('aria-label', one ? 'Sayfa içinde gezin' : 'Sayfada gezin');
+  slider.classList.add('single');
+  slider.setAttribute('aria-label', 'Sayfa içinde gezin');
 }
-slideBtn.addEventListener('click', () => {
-  slideMode = slideMode === 'page' ? 'all' : 'page';
-  try { localStorage.setItem('slideMode', slideMode); } catch(_) {}
-  paintSlideMode(); syncThumb();
-  toast(slideMode === 'page' ? 'Küçük sürgü: ' + slideSpan + ' sayfalık pencere' : 'Büyük sürgü: tüm sayfalar');
-});
 window.__setSlideSpan = n => {
   slideSpan = Math.max(SPAN_MIN, Math.min(99, Math.round(+n) || SPAN_MIN));
   try { localStorage.setItem('slideSpan', slideSpan); } catch(_) {}
@@ -1411,9 +1426,13 @@ function scheduleRender(){ clearTimeout(rT); rT = setTimeout(renderVisible, 90);
 let rT;
 function renderVisible(){
   if(!pages.length) return;
-  const vr = viewer.getBoundingClientRect();
-  const U = document.documentElement.classList.contains('ultra'), MG = U ? 250 : 700;
-  const want = Math.min(zoom * (U ? 1 : Math.min(window.devicePixelRatio||1, 2)), (U ? 2048 : 4096) / Math.max(...pages.map(p=>Math.max(p.W,p.H))));
+  const vr = viewer.getBoundingClientRect(), mid = vr.top + vr.height/2;
+  const root = document.documentElement, U = root.classList.contains('ultra'), L = root.classList.contains('lite'), MG = U ? 250 : 700;
+  const dpr = U ? 1 : L ? 1.25 : Math.min(window.devicePixelRatio||1, 2);          // zayıf tahtada daha az piksel
+  const maxPx = U ? 2.5e6 : L ? 3.5e6 : 5e6;                                       // bir sayfa tuvalinin en çok pikseli
+  const big = Math.max(...pages.map(p => p.W*p.H)), side = Math.max(...pages.map(p => Math.max(p.W, p.H)));
+  const want = Math.min(zoom*dpr, (U ? 2048 : 4096)/side, Math.sqrt(maxPx/big));
+  const need = [];
   for(const p of pages){
     const r = p.el.getBoundingClientRect(), shown = p.el.style.display !== 'none';
     const near = p.paper ? shown : shown && r.bottom > vr.top - MG && r.top < vr.bottom + MG;
@@ -1421,8 +1440,22 @@ function renderVisible(){
       if(p.scale && (!shown || r.bottom < vr.top - 2500 || r.top > vr.bottom + 2500)){ if(p.task) p.task.cancel(); p.canvas.width = p.canvas.height = 0; p.scale = 0; p.token = (p.token||0)+1; }
       continue;
     }
-    if(Math.abs(p.scale - want) < .01) continue;
-    renderPage(p, want);
+    const w = p.stub ? Math.min(want, .4) : want;                                  // yüklenmemiş bölüm sayfası: küçük boyalı yer tutucu
+    if(Math.abs(p.scale - w) < .01) continue;
+    need.push({p, w, d: Math.abs((r.top + r.bottom)/2 - mid)});
+  }
+  need.sort((a, b) => a.d - b.d);                                                   // ekranın ortasına en yakın sayfa önce çizilir
+  rQueue = need;
+  pumpRender();
+}
+let rQueue = [], rActive = 0;
+function pumpRender(){                                                              // aynı anda en çok 2 (çok hafifte 1) sayfa çizilir
+  const max = document.documentElement.classList.contains('ultra') ? 1 : 2;
+  while(rActive < max && rQueue.length){
+    const j = rQueue.shift();
+    if(!pages.includes(j.p) || Math.abs(j.p.scale - j.w) < .01) continue;
+    rActive++;
+    renderPage(j.p, j.w).catch(() => {}).then(() => { rActive--; pumpRender(); });
   }
 }
 async function renderPage(p, want){
@@ -2715,7 +2748,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
       sg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===cur); });
     });
   }
-  function show(v){ if(v){ paint(); if(window.__getSlideSpan) spIn.value=window.__getSlideSpan(); } box.classList.toggle('show',v); box.setAttribute('aria-hidden',v?'false':'true'); }
+  function show(v){ if(v){ paint(); if(window.__getSlideSpan) spIn.value=window.__getSlideSpan(); sectPaint(); } box.classList.toggle('show',v); box.setAttribute('aria-hidden',v?'false':'true'); }
   box.addEventListener('click',function(e){
     var b=e.target.closest('.seg button');
     if(b){ var k=b.parentNode.dataset.key;
@@ -2738,9 +2771,14 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   document.getElementById('spanPlus').addEventListener('click',function(){ spanSet((parseInt(spIn.value,10)||1)+1); });
   spIn.addEventListener('change',function(){ spanSet(spIn.value); });
   spIn.addEventListener('input',function(){ var n=parseInt(spIn.value,10); if(n>0) spanSet(n); });
+  /* PDF bölüm büyüklüğü: 5 / 8 / 10 sayfa */
+  var seSeg=document.getElementById('sectSeg');
+  function sectPaint(){ var c=window.__getSectionPages?window.__getSectionPages():8; seSeg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.dataset.n===c); }); }
+  function sectSet(n){ if(window.__setSectionPages) window.__setSectionPages(n); sectPaint(); }
+  seSeg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ sectSet(+b.dataset.n); }); });
   ['setBtn','setBtn2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(typeof closeMenus==='function') closeMenus(); show(true); }); });
   document.getElementById('setClose').addEventListener('click',function(){ show(false); });
-  document.getElementById('setReset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ put(k,DEF[k]); apply(k); }); spanSet(3); paint(); });
+  document.getElementById('setReset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ put(k,DEF[k]); apply(k); }); spanSet(3); sectSet(8); paint(); });
   box.addEventListener('pointerdown',function(e){ if(e.target===box) show(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(info.classList.contains('show')) infoShow(false); else show(false); } });
 })();
@@ -2770,7 +2808,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 (function(){
   var EN={
   'Eğitim Sitesi – PDF Okuyucu':'Tunga Mind','PDF / Foto':'PDF / Photo','PDF veya fotoğraf aç':'Open PDF or photo',
-  'Ses efektleri':'Sound effects','Yazı tipi uyarısı':'Font warning',"Bazı PDF'lerdeki yazı tipleri (fontlar) bu cihazda görünmeyebilir. Yazılar eksik çıksa da uygulama normal çalışır, çizim ve araçlar etkilenmez.":'Some fonts in PDFs may not show on this device. Even if text is missing, the app works normally and drawing and tools are unaffected.',"Örnek: PDF'de bazı yazılar görünmeyebilir.":'Example: some text in a PDF may not show.','İpucu: sayfayı Ctrl+F5 ile yenilemek ve güncel bir Chrome kullanmak çoğu zaman düzeltir.':'Tip: refreshing with Ctrl+F5 and using an up-to-date Chrome usually fixes it.','Anladım':'Got it','Kilit modu':'Lock mode','Genel':'General','Gelişmiş':'Advanced','Önceki sayfa':'Previous page','Sonraki sayfa':'Next page','Küçük sürgü alanı (sayfa)':'Small slider range (pages)','Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.':'How many pages the small slider moves across. Minimum 3. The knob returns to center on release.','Deneysel Kalem Motoru':'Experimental Ink Engine','Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.':'Enables an alternative drawing engine on low-performance smartboards.','Şimdi Etkinleştir':'Enable now','Şimdilik Vazgeç':'Not now',
+  'Ses efektleri':'Sound effects','Yazı tipi uyarısı':'Font warning',"Bazı PDF'lerdeki yazı tipleri (fontlar) bu cihazda görünmeyebilir. Yazılar eksik çıksa da uygulama normal çalışır, çizim ve araçlar etkilenmez.":'Some fonts in PDFs may not show on this device. Even if text is missing, the app works normally and drawing and tools are unaffected.',"Örnek: PDF'de bazı yazılar görünmeyebilir.":'Example: some text in a PDF may not show.','İpucu: sayfayı Ctrl+F5 ile yenilemek ve güncel bir Chrome kullanmak çoğu zaman düzeltir.':'Tip: refreshing with Ctrl+F5 and using an up-to-date Chrome usually fixes it.','Anladım':'Got it','Kilit modu':'Lock mode','Genel':'General','Gelişmiş':'Advanced','Önceki sayfa':'Previous page','Sonraki sayfa':'Next page','Küçük sürgü alanı (sayfa)':'Small slider range (pages)','PDF bölüm büyüklüğü (sayfa)':'PDF section size (pages)',"Büyük PDF'lerde her bölümde kaç sayfa olacağı.":'How many pages each section of a large PDF holds.','Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.':'How many pages the small slider moves across. Minimum 3. The knob returns to center on release.','Deneysel Kalem Motoru':'Experimental Ink Engine','Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.':'Enables an alternative drawing engine on low-performance smartboards.','Şimdi Etkinleştir':'Enable now','Şimdilik Vazgeç':'Not now',
   'Tunga Mind, düşük donanımlı akıllı tahtalarda kalem performansını artırmak amacıyla deneysel bir çizim motoru geliştirdi.':'Tunga Mind has developed an experimental drawing engine to improve pen performance on low-end smartboards.','Bu özellik, kalem gecikmelerini ve çizim takılmalarını azaltmak için farklı bir çizim yöntemi kullanır.':'This feature uses a different drawing method to reduce pen lag and stutter.','Özellik henüz test aşamasındadır. Bazı cihazlarda beklenmedik davranışlar veya görsel farklılıklar oluşabilir.':'The feature is still being tested. Some devices may show unexpected behavior or visual differences.',"Deneyerek Tunga Mind'ın gelişimine katkıda bulunabilirsiniz.":'By trying it you can help Tunga Mind improve.','Uzaklaştır':'Zoom out','Yakınlaştır':'Zoom in','Ayarlar':'Settings','Sayfada gezin':'Navigate pages','Sayfa içinde gezin':'Navigate within page','Sürgü modu':'Slider mode','Sürgü modu: tüm sayfalar / tek sayfa':'Slider mode: all pages / single page','Sürgü: tek sayfa (%20 fazlalıklı)':'Slider: single page (+20% extra)','Sürgü: tüm sayfalar':'Slider: all pages','Tümü':'All','Sayfa':'Page','Menü':'Menu',
   'Kalem':'Pen','Fosforlu kalem':'Highlighter','Silgi':'Eraser','Lazer işaretçi':'Laser pointer','Seç / taşı':'Select / move','Kaydır':'Pan',
   'Düz çizgi':'Line','Işın':'Ray','Kare':'Rectangle','Üçgen':'Triangle','Daire':'Circle','Koordinat düzlemi':'Coordinate plane',
@@ -2788,7 +2826,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   'Kalite:':'Quality:','animasyonlar ve tahta resmi açık.':'animations and the board picture are on.',
   'Performans:':'Performance:','animasyonlar ve tahta resmi kapalı, zayıf cihaz ve akıllı tahta için.':'animations and the board picture are off, for weak devices and smartboards.',
   'Sadece kalemle çiz:':'Draw with pen only:','parmak çizmez, sadece sayfayı kaydırır (avuç içi karışmaz).':'fingers do not draw, they only scroll the page (no palm marks).',
-  'Sıfırla':'Reset','Tamam':'Done','Erişim kodu gerekli':'Access code required',
+  'Sıfırla':'Reset','Tamam':'Done','Sorun bildir':'Report a problem','Hata':'Bug','Öneri':'Suggestion','Vazgeç':'Cancel','Gönder':'Send','Erişim kodu gerekli':'Access code required',
   'Bu uygulamayı telefonda kullanmak için izin gerekir. Sana verilen kodu gir.':'Permission is required to use this app on a phone. Enter the code you were given.','Giriş':'Enter',
   'Yapay Zeka (Gemini)':'AI (Gemini)','Kapat':'Close','Kaydet':'Save','Seçilen alan':'Selected area',
   'Daha açık ipucu':'Clearer hint','Çözümü göster':'Show solution','Çözüm hazırlanıyor…':'Preparing the solution…','Çözüm':'Solution','Çözümü aç':'Open solution','✕ Kapat':'✕ Close','İşaretleri sil':'Clear marks',
@@ -3190,6 +3228,44 @@ html.night .sol-note{color:#e9eefc}
   document.addEventListener('visibilitychange',reset);
   document.addEventListener('pointercancel',reset,true);
   if(viewer) viewer.addEventListener('touchend',function(e){ if(e.touches.length===0) reset(); },{passive:true});
+})();
+
+/* ---- Sorun bildir (basit rapor sistemi) ---- */
+(function(){
+  var REPORT_EMAIL = 'aetng801@gmail.com';   // buraya e-posta adresi yaz: Gönder, e-posta uygulamasını hazır mesajla açar. Boşsa rapor panoya kopyalanır.
+  var box=document.getElementById('repInfo'), txt=document.getElementById('repText'), type='Hata';
+  function show(v){ box.classList.toggle('show',v); box.setAttribute('aria-hidden',v?'false':'true'); if(v){ txt.value=''; document.getElementById('repNote').textContent = REPORT_EMAIL ? 'Gönder, raporu internetten e-postana iletir (internet gerekir).' : 'Gönder, raporu panoya kopyalar; yapıştırıp ilet.'; setTimeout(function(){ txt.focus(); },50); } }
+  document.getElementById('repOpen').addEventListener('click',function(){ show(true); });
+  document.getElementById('repCancel').addEventListener('click',function(){ show(false); });
+  box.addEventListener('pointerdown',function(e){ if(e.target===box) show(false); });
+  document.querySelectorAll('#repType button').forEach(function(b){ b.addEventListener('click',function(){ type=b.dataset.v; document.querySelectorAll('#repType button').forEach(function(x){ x.classList.toggle('on',x===b); }); }); });
+  function build(){
+    var d=new Date(), r=document.documentElement.classList;
+    var info=['Tarih: '+d.toLocaleString('tr-TR'),
+      'Dosya: '+((typeof docInfo!=='undefined'&&docInfo&&docInfo.name)||'-')+' ('+((typeof pages!=='undefined')?pages.length:0)+' sayfa)',
+      'Mod: '+(r.contains('ultra')?'Çok hafif':r.contains('lite')?'Performans':'Kalite'),
+      'Ekran: '+innerWidth+'x'+innerHeight+' @'+(devicePixelRatio||1),
+      'Tarayıcı: '+navigator.userAgent];
+    return '['+type+'] Tunga Mind\n\n'+txt.value.trim()+'\n\n---\n'+info.join('\n');
+  }
+  function copy(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy')?res():rej(); }catch(e){ rej(e); } a.remove(); });
+  }
+  document.getElementById('repSend').addEventListener('click',function(){
+    if(!txt.value.trim()){ toast('Önce kısaca yaz'); return; }
+    var t=build();
+    try{ var L=JSON.parse(localStorage.getItem('reports')||'[]'); L.push(t); localStorage.setItem('reports',JSON.stringify(L.slice(-20))); }catch(e){}
+    var btn=document.getElementById('repSend'); btn.disabled=true; btn.textContent='Gönderiliyor…';
+    function done(){ btn.disabled=false; btn.textContent='Gönder'; }
+    function fallback(){ copy(t).then(function(){ toast('Gönderilemedi (internet?). Rapor kopyalandı, yapıştırıp ilet'); },function(){ toast('Gönderilemedi. Rapor cihazda kaydedildi'); }); }
+    fetch('https://formsubmit.co/ajax/'+REPORT_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Tunga Mind – '+type,_captcha:'false',_template:'box',Tür:type,Mesaj:txt.value.trim(),Bilgi:t.split('\n---\n')[1]||''})})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(r.ok&&String(j.success)!=='false'){ show(false); toast('Rapor gönderildi'); } else { show(false); fallback(); } }); })
+      .catch(function(){ show(false); fallback(); })
+      .then(done);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('show')) show(false); });
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f0f03d0605bf45f1a3b17cf7d5e6861f","spa":2}' crossorigin="anonymous"></script>
