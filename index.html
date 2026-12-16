@@ -81,6 +81,27 @@
     border-color:rgba(212,165,52,.5);box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
   html.night #slider::before{background:rgba(0,0,0,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08)}
 
+  /* Ayarlardan kapatılabilen sol sürgü */
+  body.noslider #slider,body.noslider #slideMode{display:none!important}
+  /* Kilitliyken taşınabilen araçlar menüsü */
+  #menuGrip{display:none;grid-column:1/-1;height:26px;border-radius:10px;background:rgba(60,45,20,.08);cursor:grab;touch-action:none;
+    align-items:center;justify-content:center;gap:5px;color:var(--muted);user-select:none;-webkit-user-select:none;position:sticky;top:-8px;z-index:2}
+  #menuGrip i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+  body.menu-locked #menuGrip{display:flex}
+  #toolsMenu.dragging #menuGrip{cursor:grabbing;background:rgba(79,157,255,.22)}
+  #toolsMenu.dragging{transition:none!important}
+  /* Kilit | Yapıştır: iki yarım düğme */
+  #lockRow{grid-column:1/-1;display:flex;gap:6px}
+  #lockRow .mathToggle{flex:1 1 0;min-width:0;padding:0 4px;gap:4px;grid-column:auto}
+  #lockRow .mathToggle::after{display:none}
+  #menuDock[disabled]{opacity:.4;pointer-events:none}
+  /* Yapıştırılmış menü: sol kenara boydan boya oturur */
+  body.menu-docked #toolsMenu{left:0!important;top:0!important;right:auto!important;bottom:0!important;height:100vh;height:100dvh;
+    max-height:none!important;border-radius:0 18px 18px 0;border-left:0;transform:none!important}
+  body.menu-docked #menuGrip{display:none}
+  body.menu-docked #viewer{left:182px}
+  body.menu-docked #slider{left:188px}
+  body.menu-docked #topLeft{left:192px}
   /* sürgü modu düğmesi: Tümü ↔ Sayfa */
   #slideMode{position:fixed;left:6px;top:70px;width:46px;height:38px;z-index:20;padding:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:1px;font:600 10px/1 system-ui,sans-serif;color:#6b4d0e;cursor:pointer;
@@ -110,7 +131,7 @@
     width:max-content;max-width:calc(100vw - 24px);padding:10px;background:#fffdf7;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 12px rgba(60,45,20,.22)}
   .pop.show{display:flex}
   .pop button{height:46px;min-width:64px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#efe8d6}
-  #pagesPanel{position:fixed;inset:0;z-index:55;background:#f6f1e4f5;display:none;flex-direction:column;padding:12px}
+  #pagesPanel{position:fixed;inset:0;z-index:55;background:#f6f1e4;display:none;flex-direction:column;padding:12px}
   #pagesPanel.show{display:flex}
   #pagesPanel header{display:flex;gap:8px;align-items:center;margin-bottom:10px}
   #pagesPanel input{width:110px;height:44px;border-radius:10px;border:1px solid var(--line);background:#ffffff;color:var(--text);padding:0 10px;font-size:17px}
@@ -316,6 +337,25 @@
   #settings.show{display:grid;animation:fadein .16s ease backwards}
   #settings .abox{width:min(460px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px 20px;color:var(--text);box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:left}
   #settings h2{margin:0 0 12px;text-align:center;font-family:Inter,system-ui,"Segoe UI",sans-serif;font-weight:700}
+  #modeAsk{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(0,0,0,.6);padding:14px}
+  #modeAsk.show{display:grid}
+  #modeAsk .abox{width:min(580px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:22px 20px 16px;color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center}
+  #modeAsk h2{margin:0 0 16px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:21px}
+  #modeAsk .maGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #modeAsk .maGrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px;border-radius:16px;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font:inherit;min-height:190px}
+  #modeAsk .maGrid button.on{border-color:var(--accent);background:rgba(79,157,255,.12)}
+  #modeAsk .maGrid button:active{transform:scale(.97)}
+  #modeAsk .maGrid svg{width:54px;height:54px;color:var(--accent)}
+  #modeAsk .maGrid b{font-size:21px}
+  #modeAsk .maGrid em{font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}
+  #modeAsk .maGrid span{font-size:13px;line-height:1.4;color:var(--muted)}
+  #modeAsk p{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+  html.night #modeAsk .abox{background:#1f242c}
+  @media (max-width:430px){#modeAsk .maGrid{grid-template-columns:1fr}#modeAsk .maGrid button{min-height:0}}
+  #clearAllBtn{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;color:#c62828;border:1px solid rgba(198,40,40,.35);font-size:14px;font-weight:700;white-space:nowrap}
+  #clearAllBtn svg{width:24px;height:24px;flex:none}
+  html.night #clearAllBtn{color:#ff7b7b;border-color:rgba(255,123,123,.4)}
+  body.basic #toolsMenu>*:not(#lockRow):not(.focusMain):not(#menuGrip):not(.sw):not(#widthRow):not(#clearAllBtn):not(#aiBtn):not(#checkBtn):not([data-tool="pen"]):not([data-tool="hl"]):not([data-tool="laser"]):not([data-tool="erase"]),body.basic #toolsMenu .mathg{display:none!important}
   #fontWarn{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(0,0,0,.6);padding:14px}
   #fontWarn.show{display:grid}
   #fontWarn .abox{width:min(440px,100%);background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px 20px;color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.4)}
@@ -358,7 +398,6 @@
   /* Tuş boyutu */
   #topLeft,#dock,.menu,#fab{zoom:var(--ui,1)}
   body.plainbg #schoolBg svg{display:none}
-  body.penonly:not([data-tool="hand"]) .page svg{touch-action:pan-x pan-y}
   @media (max-width:480px){ #topLeft #zoomLabel{display:none} }
   /* ---- İmza ---- */
   .imza{font-family:"Great Vibes","Segoe Script",cursive;font-style:normal;font-size:28px;letter-spacing:.5px;color:var(--text);opacity:.55;text-align:center;margin:12px 0 4px;user-select:none;transform:rotate(-2deg)}
@@ -401,8 +440,6 @@
   .tool.focusMain.active{background:var(--accent);color:#fff}
   .mathToggle{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 8px;border-radius:12px;border:2px solid transparent;background:rgba(60,45,20,.06);color:var(--text);font-size:12.5px;font-weight:600;white-space:nowrap}
   .mathToggle svg.i{margin:0;width:18px;height:18px;flex:none}
-  #penToggle{font-size:11.5px;gap:5px}
-  #penToggle[aria-pressed="true"]::after{display:none}
   .mathToggle[aria-pressed="true"]{border-color:var(--accent);background:rgba(79,157,255,.22)}
   .mathToggle[aria-pressed="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:2px}
   /* ---- Basılı tutunca ön izleme ---- */
@@ -560,13 +597,12 @@
 <div id="settings" aria-hidden="true"><div class="abox" role="dialog" aria-label="Ayarlar">
   <h2>Ayarlar</h2>
   <div class="stabs" role="tablist"><button type="button" class="on" data-tab="gen" role="tab">Genel</button><button type="button" data-tab="adv" role="tab">Gelişmiş</button></div>
-  <div class="spane on" data-pane="gen"><div class="srow"><span>Menü yeri</span><div class="seg" data-key="pos"><button data-v="tr">Sağ üst</button><button data-v="br">Sağ alt</button><button data-v="bl">Sol alt</button></div></div><div class="srow"><span>Tuş boyutu</span><div class="seg" data-key="size"><button data-v="s">Küçük</button><button data-v="m">Normal</button><button data-v="l">Büyük</button></div></div><div class="srow"><span>Tema</span><div class="seg" data-key="theme"><button data-v="light">Açık</button><button data-v="night">Gece</button></div></div><div class="srow"><span>Dil</span><div class="seg" data-key="lang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div><div class="srow"><span>Alt çubuk</span><div class="seg" data-key="dock"><button data-v="auto">Otomatik gizle</button><button data-v="on">Hep açık</button></div></div><div class="srow"><span>Ses efektleri</span><div class="seg" data-key="sound"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Ekran uyumasın</span><div class="seg" data-key="wake"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div></div>
-  <div class="spane" data-pane="adv"><div class="srow"><span>Mod</span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Sadece kalemle çiz</span><div class="seg" data-key="pen"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Kilit modu</span><div class="seg" data-key="lock"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Küçük sürgü alanı (sayfa)<small>Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.</small></span><div class="stepper" id="spanStep"><button type="button" id="spanMinus" aria-label="Azalt">&minus;</button><input id="spanInput" type="number" min="3" max="99" step="1" inputmode="numeric" value="3" aria-label="Sayfa sayısı"><button type="button" id="spanPlus" aria-label="Artır">+</button></div></div><div class="srow"><span>PDF bölüm büyüklüğü (sayfa)<small>Büyük PDF'lerde her bölümde kaç sayfa olacağı.</small></span><div class="segs" id="sectSeg"><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button><button type="button" data-n="10">10</button></div></div><div class="srow srowInk"><span>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em><small>Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.</small></span><div class="seg" data-key="ink"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div>
+  <div class="spane on" data-pane="gen"><div class="srow"><span>Ders modu<small>Basic: sözel dersler için sade araçlar. Gelişmiş: sayısal dersler için tüm araçlar.</small></span><div class="seg" data-key="ui"><button data-v="basic">Basic</button><button data-v="adv">Gelişmiş</button></div></div><div class="srow"><span>Menü yeri</span><div class="seg" data-key="pos"><button data-v="tr">Sağ üst</button><button data-v="br">Sağ alt</button><button data-v="bl">Sol alt</button></div></div><div class="srow"><span>Sol sürgü<small>Sayfada gezinme sürgüsü. Kapatınca gizlenir, buradan tekrar açılır.</small></span><div class="seg" data-key="slider"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Tuş boyutu</span><div class="seg" data-key="size"><button data-v="s">Küçük</button><button data-v="m">Normal</button><button data-v="l">Büyük</button></div></div><div class="srow"><span>Tema</span><div class="seg" data-key="theme"><button data-v="light">Açık</button><button data-v="night">Gece</button></div></div><div class="srow"><span>Dil</span><div class="seg" data-key="lang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div><div class="srow"><span>Alt çubuk</span><div class="seg" data-key="dock"><button data-v="auto">Otomatik gizle</button><button data-v="on">Hep açık</button></div></div><div class="srow"><span>Ses efektleri</span><div class="seg" data-key="sound"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Ekran uyumasın</span><div class="seg" data-key="wake"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div></div>
+  <div class="spane" data-pane="adv"><div class="srow"><span>Mod</span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Kilit modu</span><div class="seg" data-key="lock"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Küçük sürgü alanı (sayfa)<small>Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.</small></span><div class="stepper" id="spanStep"><button type="button" id="spanMinus" aria-label="Azalt">&minus;</button><input id="spanInput" type="number" min="3" max="99" step="1" inputmode="numeric" value="3" aria-label="Sayfa sayısı"><button type="button" id="spanPlus" aria-label="Artır">+</button></div></div><div class="srow" style="display:none"><span>PDF bölüm büyüklüğü (sayfa)<small>Büyük PDF'lerde her bölümde kaç sayfa olacağı.</small></span><div class="segs" id="sectSeg"><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button><button type="button" data-n="40">40</button><button type="button" data-n="50">50</button></div></div><div class="srow srowInk"><span>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em><small>Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.</small></span><div class="seg" data-key="ink"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div>
   <div class="shint">
     <b>Tuş boyutu:</b> akıllı tahtada "Büyük", telefonda "Küçük" iyi olur.<br>
     <b>Kalite:</b> animasyonlar ve tahta resmi açık.<br>    <b>Performans:</b> animasyonlar ve tahta resmi kapalı, zayıf cihaz ve akıllı tahta için.<br>
     <b>Çok hafif:</b> her şey kapalı, sayfa daha düşük çözünürlükte çizilir. Çok güçsüz tahtalar için.<br>    
-    <b>Sadece kalemle çiz:</b> parmak çizmez, sadece sayfayı kaydırır (avuç içi karışmaz).<br>
     <b>Kilit modu:</b> tarayıcı yakınlaştırması (iki parmak, Ctrl+tekerlek, Ctrl +/-) ve sağ tık menüsü kapanır. Yakınlaştırma sadece sitedeki +/- tuşlarıyla olur.
   </div></div>
   <div class="imza">Tunga Mind</div>
@@ -579,7 +615,15 @@
   <figure class="fwEx"><img alt="Örnek: PDF'de eksik görünen yazılar" src="data:image/jpeg;base64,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"><figcaption>Örnek: PDF'de bazı yazılar görünmeyebilir.</figcaption></figure>
   <p id="fontWarnList"></p>
   <p class="fwTip">İpucu: sayfayı Ctrl+F5 ile yenilemek ve güncel bir Chrome kullanmak çoğu zaman düzeltir.</p>
-  <div class="sbtns"><button class="btn big" id="fontWarnOk" disabled>Anladım (5)</button></div>
+  <div class="sbtns"><button class="btn big" id="fontWarnOk">Geç</button></div>
+</div></div>
+<div id="modeAsk" role="dialog" aria-modal="true" aria-label="Ders modu seçimi"><div class="abox">
+  <h2>Hangi modda başlayalım?</h2>
+  <div class="maGrid">
+    <button type="button" data-v="basic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-1.500V19c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500C17 4 14 4.500 12 6zM12 6v14.500"/></svg><b>Basic</b><em>Sözel dersler</em><span>Kalem, fosforlu kalem, silgi, lazer, renk, kalınlık, yapay zeka ve Tümünü Sil</span></button>
+    <button type="button" data-v="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L3 4zM7 16h5l-5-4.500z"/></svg><b>Gelişmiş</b><em>Sayısal dersler</em><span>Tüm araçlar: şekiller, cetvel, pergel, açıölçer, yapay zeka</span></button>
+  </div>
+  <p>Sonradan Ayarlar &gt; Genel &gt; Ders modu kısmından değiştirebilirsin.</p>
 </div></div>
 <div id="repInfo" aria-hidden="true"><div class="abox" role="dialog" aria-label="Sorun bildir">
   <h2>Sorun bildir</h2>
@@ -631,6 +675,7 @@
 <button id="dockHandle" title="Alt çubuğu aç" aria-label="Alt çubuğu aç" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <div id="addPop" class="pop"><button data-blank="plain"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/></svg>Boş sayfa</button><button data-blank="grid"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>Kareli</button><button data-blank="lines"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Çizgili</button></div>
 <div id="timePop" class="pop"><button data-min="0">Kronometre</button><button data-min="1">1 dk</button><button data-min="2">2 dk</button><button data-min="5">5 dk</button><button data-min="10">10 dk</button><button data-min="20">20 dk</button><button data-min="40">40 dk</button></div>
+<div id="clearAllPop" class="pop"><button id="clearAllYes" style="background:#b71c1c;color:#fff">Tüm sayfalardaki çizimleri sil</button><button id="clearAllNo">Vazgeç</button></div>
 <div id="clearPop" class="pop"><button id="clearYes" style="background:#b71c1c">Bu sayfadaki tüm çizimleri sil</button><button id="clearNo">Vazgeç</button></div>
 <div id="pagesPanel"><header><b style="flex:1">Sayfalar</b><input id="gotoInput" type="number" min="1" inputmode="numeric" placeholder="Sayfa no"><button class="btn" id="gotoBtn">Git</button><button class="btn" id="pagesClose">Kapat</button></header><div id="thumbs"></div></div>
 
@@ -757,7 +802,7 @@ const TOOLS = [
 
 /* =====================  MENÜLER  ===================== */
 const toolsMenu = $('toolsMenu'), colorsMenu = $('colorsMenu'), fab = $('fab');
-let menuLocked = false;   // kilitliyken menü yazarken / başka yere dokununca kapanmaz
+let menuLocked = false, menuDocked = false;   // kilitliyken menü yazarken / başka yere dokununca kapanmaz
 
 function buildMenus(){
   const btn = t => `<button class="tool" data-tool="${t[0]}" title="${t[1]}" aria-label="${t[1]}">${ICONS[t[0]]}</button>`;
@@ -770,13 +815,13 @@ function buildMenus(){
     + `<div class="wCtl"><button class="wb" id="wMinus" aria-label="Kalınlığı azalt">&minus;</button><button class="wb" id="wPlus" aria-label="Kalınlığı artır">+</button></div>`
     + `<input id="widthInput" type="range" min="0.5" max="20" step="0.5" value="${width}"><div class="wTicks"></div></div>`;
   const focusBtn = t => `<button class="tool focusMain" data-tool="${t[0]}" title="${t[1]}" aria-label="${t[1]}">${ICONS[t[0]]}<span>${t[1]}</span></button>`;
-  const lockBtn = `<button class="mathToggle" id="menuLock" aria-pressed="false" title="Menüyü kilitle" aria-label="Menüyü kilitle"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Menüyü kilitle</span></button>`;
-  toolsMenu.innerHTML = lockBtn + extra.map(focusBtn).join('')
+  const lockBtn = `<div id="lockRow"><button class="mathToggle" id="menuLock" aria-pressed="false" title="Menüyü kilitle" aria-label="Menüyü kilitle"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kilitle</span></button><button class="mathToggle" id="menuDock" aria-pressed="false" disabled title="Menüyü sola yapıştır" aria-label="Menüyü sola yapıştır"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><rect x="7" y="5" width="12" height="14" rx="2"/></svg><span>Yapıştır</span></button></div>`;
+  toolsMenu.innerHTML = `<div id="menuGrip" title="Sürükleyerek taşı" aria-label="Menüyü taşı"><i></i><i></i><i></i><i></i><i></i></div>` + lockBtn + extra.map(focusBtn).join('')
     + palette
     + '<div class="sep"></div>'
     + basic.map(btn).join('')
+    + `<button class="tool" id="clearAllBtn" title="Tümünü Sil" aria-label="Tümünü Sil">${ICONS.del}<span>Tümünü Sil</span></button>`
     + '<div class="sep"></div>'
-    + `<button class="mathToggle" id="penToggle" aria-pressed="false" title="Kalem modu" aria-label="Kalem modu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg><span>Kalem modu</span></button>`
     + `<button class="mathToggle" id="mathToggle" aria-pressed="false" title="Matematik modu" aria-label="Matematik modu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5H6l6 7-6 7h12"/></svg><span>Matematik</span></button>`
     + `<div class="mathg">${math.map(btn).join('')}</div>`
     + '<div class="sep"></div>'
@@ -791,21 +836,73 @@ function buildMenus(){
     b.setAttribute('aria-pressed', menuLocked ? 'true' : 'false');
     const sh = b.querySelector('path');
     if(sh) sh.setAttribute('d', menuLocked ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-2');   // açık / kapalı kilit
+    document.body.classList.toggle('menu-locked', menuLocked);
+    const d = $('menuDock'); if(d){ d.disabled = !menuLocked; d.setAttribute('aria-pressed', menuDocked ? 'true' : 'false'); }
+    document.body.classList.toggle('menu-docked', menuDocked);
+    if(menuLocked) restoreMenuPos(); else resetMenuPos();
   };
+  /* --- Kilitliyken menüyü sürükleyip taşıma --- */
+  const clampMenuPos = (l, t) => {
+    const r = toolsMenu.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+    return [Math.max(0, Math.min(l, vw - Math.min(r.width, vw))), Math.max(0, Math.min(t, vh - 60))];
+  };
+  const placeMenu = (l, t) => {
+    [l, t] = clampMenuPos(l, t);
+    toolsMenu.style.left = l + 'px'; toolsMenu.style.top = t + 'px';
+    toolsMenu.style.right = 'auto'; toolsMenu.style.bottom = 'auto';
+    toolsMenu.style.maxHeight = Math.max(160, innerHeight - t - 8) + 'px';
+    return [l, t];
+  };
+  function resetMenuPos(){ ['left','top','right','bottom','maxHeight'].forEach(k => toolsMenu.style[k] = ''); }
+  function restoreMenuPos(){
+    let p = null; try{ p = JSON.parse(lsGet('menu_pos') || 'null'); }catch(_){}
+    if(p && isFinite(p.l) && isFinite(p.t)) placeMenu(p.l, p.t);
+  }
+  (function menuDrag(){
+    let st = null;
+    toolsMenu.addEventListener('pointerdown', e => {
+      const g = e.target.closest('#menuGrip'); if(!g || !menuLocked) return;
+      const r = toolsMenu.getBoundingClientRect();
+      st = {id:e.pointerId, dx:e.clientX - r.left, dy:e.clientY - r.top, g};
+      g.setPointerCapture(e.pointerId); toolsMenu.classList.add('dragging'); e.preventDefault();
+    });
+    toolsMenu.addEventListener('pointermove', e => {
+      if(!st || e.pointerId !== st.id) return;
+      st.pos = placeMenu(e.clientX - st.dx, e.clientY - st.dy);
+    });
+    const end = e => {
+      if(!st) return;
+      toolsMenu.classList.remove('dragging');
+      if(st.pos) lsSet('menu_pos', JSON.stringify({l:st.pos[0], t:st.pos[1]}));
+      st = null;
+    };
+    toolsMenu.addEventListener('pointerup', end);
+    toolsMenu.addEventListener('pointercancel', end);
+    addEventListener('resize', () => { if(menuLocked) restoreMenuPos(); });
+  })();
   paintLock();
   toolsMenu.addEventListener('click', e => {
+    const dk = e.target.closest('#menuDock');
+    if(dk){
+      if(!menuLocked) return;
+      menuDocked = !menuDocked; lsSet('menu_dock', menuDocked ? '1' : '0'); paintLock();
+      toast(menuDocked ? 'Menü sola yapıştırıldı' : 'Menü yapıştırması kaldırıldı');
+      return;
+    }
     if(!e.target.closest('#menuLock')) return;
+    if(menuDocked){ toast('Önce yapıştırmayı kaldır'); return; }
     menuLocked = !menuLocked; lsSet('menu_lock', menuLocked ? '1' : '0'); paintLock();
-    toast(menuLocked ? 'Menü kilitli: yazarken kapanmaz' : 'Menü kilidi açıldı');
+    toast(menuLocked ? 'Menü kilitli: yazarken kapanmaz, üstteki noktalı çubuktan taşıyabilirsin' : 'Menü kilidi açıldı');
   });
   toolsMenu.addEventListener('click', e => { if(e.target.closest('#mathToggle')) setMath(!mathMode); });
-  toolsMenu.addEventListener('click', e => { if(e.target.closest('#penToggle') && window.__setSetting){ const on = !document.body.classList.contains('penonly'); window.__setSetting('pen', on ? 'on' : 'off'); toast(on ? 'Kalem modu açık: sadece kalem çizer, parmak kaydırır' : 'Kalem modu kapalı: parmak da çizer'); } });
   toolsMenu.addEventListener('click', e => {
     const b = e.target.closest('.tool'); if(!b) return;
     if(b.id === 'aiBtn'){ startAI(); return; }
     if(b.id === 'checkBtn'){ startCheck(); return; }
+    if(b.id === 'clearAllBtn'){ togglePop('clearAllPop'); return; }
     if(b.dataset.tool === 'focus'){ startFocus(); return; }
     if(b.dataset.tool === 'ruler' || b.dataset.tool === 'protractor'){ toggleAid(b.dataset.tool); return; }
+    if(document.body.classList.contains('basic') && b.dataset.tool === tool){ setTool('hand'); return; }
     setTool(b.dataset.tool);
   });
   toolsMenu.addEventListener('click', e => {
@@ -866,7 +963,7 @@ function setTool(t){
   refreshUI(); updateDock();
 }
 const openMenu = name => { closeMenus(); toolsMenu.classList.add('open'); document.body.classList.add('menu-open'); };
-function closeMenus(force){ if(menuLocked && force !== true) return; toolsMenu.classList.remove('open'); colorsMenu.classList.remove('open'); document.body.classList.remove('menu-open'); }
+function closeMenus(force){ if(menuDocked) return; if(menuLocked && force !== true) return; toolsMenu.classList.remove('open'); colorsMenu.classList.remove('open'); document.body.classList.remove('menu-open'); }
 
 /* Sağ üst tuş: aşağı çek → araçlar, sola çek → renkler, dokun → aç/kapat */
 (function fabGesture(){
@@ -920,16 +1017,16 @@ async function loadFiles(files){
     mountPages(src.list, saved);
     if(oldDoc && oldDoc !== pdfDoc){ try{ oldDoc.destroy(); }catch(_){} }
     if(saved && saved.shapes.some(a => a.length)) toast('Bu dosyadaki önceki çizimler geri yüklendi');
-    else if(src.sectioned) toast('Büyük PDF: sayfalar ' + SECTION_PAGES + '’erli bölümlere ayrıldı');
+    
     saveFiles();
   }catch(err){ toast('Dosya açılamadı: ' + (err.message || err)); }
 }
 
-let SECTION_PAGES = 8;                 // bir bölümdeki sayfa sayısı (Ayarlar: 5 / 8 / 10, varsayılan 8)
-try { const v = parseInt(localStorage.getItem('sectionPages'), 10); if([5,8,10].includes(v)) SECTION_PAGES = v; } catch(_) {}
+let SECTION_PAGES = 10;                 // bir bölümdeki sayfa sayısı (Ayarlar: 10 / 20 / 30 / 40 / 50, varsayılan 10)
+try { const v = parseInt(localStorage.getItem('sectionPages'), 10); if([10,20,30,40,50].includes(v)) SECTION_PAGES = v; } catch(_) {}
 window.__getSectionPages = () => SECTION_PAGES;
 window.__setSectionPages = n => {      // açık PDF'te henüz yüklenmemiş bölümler de yeni büyüklüğe göre yeniden bölünür
-  n = [5,8,10].includes(+n) ? +n : 8;
+  n = [10,20,30,40,50].includes(+n) ? +n : 10;
   SECTION_PAGES = n;
   try { localStorage.setItem('sectionPages', n); } catch(_) {}
   if(typeof pages !== 'undefined' && pdfDoc){
@@ -1010,7 +1107,7 @@ function makePage(d){
   svg.append(ink, live, ui); el.append(canvas, svg);
   const p = {pg:d.pg, W:d.W, H:d.H, src:d.src, blank:d.blank, el, canvas, svg, ink, live, ui, shapes:[], scale:0, task:null, aiRect:null, ring:null};
   bindPage(p);
-  if(d.stub){ p.stub = true; p.sec = d.sec; el.classList.add('stub'); el.append(stubCard(p)); }
+  if(d.stub){ p.stub = true; p.sec = d.sec; el.classList.add('stub'); }
   return p;
 }
 
@@ -1024,6 +1121,25 @@ function stubCard(p){
   btn.addEventListener('click', e => { e.stopPropagation(); loadSection(k); });
   c.append(t, r, btn);
   return c;
+}
+/* Büyük PDF: sayfalar ekrana yaklaştıkça kendiliğinden yüklenir (bölüm düğmesi yok) */
+async function loadNear(list){
+  const doc = pdfDoc; if(!doc) return;
+  const todo = list.filter(p => p.stub && !p.loading); if(!todo.length) return;
+  todo.forEach(p => p.loading = true);
+  try{
+    const got = await Promise.all(todo.map(p => doc.getPage(p.src)));
+    if(doc !== pdfDoc) return;
+    todo.forEach((p, gi) => {
+      p.loading = false;
+      if(!pages.includes(p)) return;
+      const pg = got[gi], vp = pg.getViewport({scale:1});
+      p.pg = pg; p.W = vp.width; p.H = vp.height; p.stub = false; p.scale = 0;
+      p.el.classList.remove('stub');
+      p.svg.setAttribute('viewBox', `0 0 ${p.W} ${p.H}`);
+    });
+    applyZoom(); todo.forEach(p => { const i = pages.indexOf(p); if(i >= 0) render(i); }); updateInfo(); scheduleRender();
+  }catch(err){ todo.forEach(p => p.loading = false); }
 }
 async function loadSection(k){
   if(!pdfDoc || secBusy.has(k)) return;
@@ -1208,7 +1324,8 @@ function step(from, to, key){
   if(drag) return;
   INK.flush();
   const op = from.pop(); if(!op) return;
-  if(op.page) key === 'before' ? insertPage(op.p, op.index) : removePage(op.p);
+  if(op.multi) op.multi.forEach(o => o.p.shapes = JSON.parse(o[key]));
+  else if(op.page) key === 'before' ? insertPage(op.p, op.index) : removePage(op.p);
   else op.p.shapes = JSON.parse(op[key]);
   to.push(op); sel = pick = null;
   pages.forEach((_,j) => render(j)); updateDock(); scheduleSave();
@@ -1425,25 +1542,27 @@ function updateInfo(){
 function scheduleRender(){ clearTimeout(rT); rT = setTimeout(renderVisible, 90); }
 let rT;
 function renderVisible(){
-  if(!pages.length) return;
+  if(!pages.length || document.body.classList.contains('pages-open')) return;
   const vr = viewer.getBoundingClientRect(), mid = vr.top + vr.height/2;
-  const root = document.documentElement, U = root.classList.contains('ultra'), L = root.classList.contains('lite'), MG = U ? 250 : 700;
+  const root = document.documentElement, U = root.classList.contains('ultra'), L = root.classList.contains('lite'), MG = U ? 250 : L ? 450 : 700;
   const dpr = U ? 1 : L ? 1.25 : Math.min(window.devicePixelRatio||1, 2);          // zayıf tahtada daha az piksel
   const maxPx = U ? 2.5e6 : L ? 3.5e6 : 5e6;                                       // bir sayfa tuvalinin en çok pikseli
   const big = Math.max(...pages.map(p => p.W*p.H)), side = Math.max(...pages.map(p => Math.max(p.W, p.H)));
   const want = Math.min(zoom*dpr, (U ? 2048 : 4096)/side, Math.sqrt(maxPx/big));
-  const need = [];
+  const need = [], autoLoad = [];
   for(const p of pages){
     const r = p.el.getBoundingClientRect(), shown = p.el.style.display !== 'none';
     const near = p.paper ? shown : shown && r.bottom > vr.top - MG && r.top < vr.bottom + MG;
     if(!near){
-      if(p.scale && (!shown || r.bottom < vr.top - 2500 || r.top > vr.bottom + 2500)){ if(p.task) p.task.cancel(); p.canvas.width = p.canvas.height = 0; p.scale = 0; p.token = (p.token||0)+1; }
+      if(p.scale && (!shown || r.bottom < vr.top - (U||L ? 1500 : 2500) || r.top > vr.bottom + (U||L ? 1500 : 2500))){ if(p.task) p.task.cancel(); p.canvas.width = p.canvas.height = 0; p.scale = 0; p.token = (p.token||0)+1; try{ if(p.pg && p.pg.cleanup) p.pg.cleanup(); }catch(_){} }
       continue;
     }
+    if(p.stub){ autoLoad.push(p); }
     const w = p.stub ? Math.min(want, .4) : want;                                  // yüklenmemiş bölüm sayfası: küçük boyalı yer tutucu
     if(Math.abs(p.scale - w) < .01) continue;
     need.push({p, w, d: Math.abs((r.top + r.bottom)/2 - mid)});
   }
+  if(autoLoad.length) loadNear(autoLoad);
   need.sort((a, b) => a.d - b.d);                                                   // ekranın ortasına en yakın sayfa önce çizilir
   rQueue = need;
   pumpRender();
@@ -2355,7 +2474,7 @@ function setMath(on, quiet){
   }
 }
 try{ mathMode = lsGet('math_mode') === '1'; }catch(_){}
-try{ menuLocked = lsGet('menu_lock') === '1'; }catch(_){}
+try{ menuLocked = lsGet('menu_lock') === '1'; menuDocked = menuLocked && lsGet('menu_dock') === '1'; }catch(_){}
 buildMenus(); setMath(mathMode, true); if(menuLocked) openMenu(); refreshUI();
 
 /* =====================  CETVEL & AÇIÖLÇER  ===================== */
@@ -2487,26 +2606,69 @@ $('clearYes').onclick = () => {
   if(!p.shapes.length){ toast('Bu sayfada çizim yok'); return; }
   p.shapes = []; sel = null; render(i); commit(p, before); updateDock(); toast('Sayfa temizlendi (Geri al ile döner)');
 };
+$('clearAllNo').onclick = closePops;
+$('clearAllYes').onclick = () => {
+  closePops(); if(drag) return;
+  INK.flush();
+  const multi = pages.filter(p => p.shapes.length).map(p => ({p, before: snap(p), after: '[]'}));
+  if(!multi.length){ toast('Silinecek çizim yok'); return; }
+  multi.forEach(o => o.p.shapes = []);
+  undoStack.push({multi}); if(undoStack.length > 100) undoStack.shift();
+  redoStack = []; sel = pick = null;
+  pages.forEach((_,j) => render(j)); updateDock(); scheduleSave();
+  toast('Tüm çizimler silindi (Geri al ile döner)');
+};
 document.querySelectorAll('[data-blank]').forEach(b => b.onclick = () => { closePops(); addBlank(b.dataset.blank); });
 
 /* =====================  SAYFA KÜÇÜK RESİMLERİ  ===================== */
 let thumbIO = null;
+/* Küçük resimler: önbellek (A/B) + en çok 2 eşzamanlı çizim kuyruğu; panel açıkken ana görüntüleyici durur (C) */
+const thumbCache = new Map();              // sayfa -> {pg, c}  (PDF çiziminin küçük kopyası; çizimler SVG olduğundan değişse de geçerli)
+let thumbQ = [], thumbBusy = 0, thumbGen = 0, thumbCur = 0, thumbTasks = new Set();
+const thumbMax = () => document.documentElement.classList.contains('lite') ? 60 : 150;
+function thumbPump(){
+  const gen = thumbGen;
+  while(thumbBusy < 2 && thumbQ.length){
+    thumbQ.sort((x, y) => Math.abs(x.dataset.i - thumbCur) - Math.abs(y.dataset.i - thumbCur));          // geçerli sayfaya yakın olan önce
+    const b = thumbQ.shift(), p = pages[+b.dataset.i]; if(!p) continue;
+    b.dataset.q = '2';
+    const c = b.querySelector('canvas'), ctx = c.getContext('2d'), hit = thumbCache.get(p);
+    if(hit && hit.pg === p.pg){ c.width = hit.c.width; c.height = hit.c.height; c.getContext('2d').drawImage(hit.c, 0, 0); continue; }   // önbellekten: anında
+    const k = (document.documentElement.classList.contains('lite') ? 150 : 220) / p.W, vp = p.pg.getViewport({scale:k});
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    thumbBusy++;
+    const task = p.pg.render({canvasContext:ctx, viewport:vp}); thumbTasks.add(task);
+    task.promise.then(() => {
+      if(gen !== thumbGen || p.stub) return;
+      const cc = document.createElement('canvas'); cc.width = c.width; cc.height = c.height; cc.getContext('2d').drawImage(c, 0, 0);
+      thumbCache.delete(p); thumbCache.set(p, {pg:p.pg, c:cc});
+      while(thumbCache.size > thumbMax()) thumbCache.delete(thumbCache.keys().next().value);
+    }).catch(() => {}).then(() => { thumbTasks.delete(task); thumbBusy--; if(gen === thumbGen) thumbPump(); });
+  }
+}
+function thumbStop(){ thumbGen++; thumbQ = []; thumbTasks.forEach(t => { try{ t.cancel(); }catch(_){} }); thumbTasks.clear(); thumbBusy = 0; if(thumbIO) thumbIO.disconnect(); }
+let pagesWas = false;
+new MutationObserver(() => {                 // panel açılınca ana çizim durur, kapanınca kaldığı yerden sürer
+  const on = $('pagesPanel').classList.contains('show'); if(on === pagesWas) return; pagesWas = on;
+  document.body.classList.toggle('pages-open', on);
+  if(on){ clearTimeout(rT); rQueue = []; } else { thumbStop(); scheduleRender(); }
+}).observe($('pagesPanel'), {attributes:true, attributeFilter:['class']});
 function openPages(){
   if(!pages.length){ toast('Önce bir sayfa aç'); return; }
   closeMenus(); closePops(); $('toast').classList.remove('show');
   const box = $('thumbs'), cur = currentPage(); box.innerHTML = '';
-  if(thumbIO) thumbIO.disconnect();
+  thumbStop(); thumbCur = cur;
   thumbIO = new IntersectionObserver(es => es.forEach(en => {
-    if(!en.isIntersecting) return;
-    thumbIO.unobserve(en.target);
-    const p = pages[+en.target.dataset.i], c = en.target.querySelector('canvas'), k = 220/p.W;
-    const vp = p.pg.getViewport({scale:k}); c.width = vp.width; c.height = vp.height;
-    p.pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise.catch(()=>{});
-  }), {root: box, rootMargin:'300px'});
+    const el = en.target;
+    if(en.isIntersecting){
+      if(!el.dataset.svg){ el.dataset.svg = '1'; const p = pages[+el.dataset.i]; if(p) el.querySelector('svg').innerHTML = p.shapes.map(shapeSvg).join(''); }   // çizimler ancak görününce eklenir
+      if(!el.dataset.q){ el.dataset.q = '1'; thumbQ.push(el); thumbPump(); }
+    } else if(el.dataset.q === '1'){ delete el.dataset.q; thumbQ = thumbQ.filter(x => x !== el); }   // sıra gelmeden ekrandan çıktıysa çizilmez
+  }), {root: box, rootMargin:'200px'});
   pages.forEach((p, i) => {
     if(p.paper) return;
     const b = document.createElement('button'); b.dataset.i = i; if(i === cur) b.className = 'active';
-    b.innerHTML = `<div class="tp" style="aspect-ratio:${p.W}/${p.H};padding-top:${p.H/p.W*100}%;height:0"><canvas></canvas><svg viewBox="0 0 ${p.W} ${p.H}">${p.shapes.map(shapeSvg).join('')}</svg></div>${i+1}`;
+    b.innerHTML = `<div class="tp" style="aspect-ratio:${p.W}/${p.H};padding-top:${p.H/p.W*100}%;height:0"><canvas></canvas><svg viewBox="0 0 ${p.W} ${p.H}"></svg></div>${i+1}`;
     b.onclick = () => goPage(i);
     const cell = document.createElement('div'); cell.className = 'cell'; cell.append(b);
     if(p.blank){
@@ -2518,7 +2680,7 @@ function openPages(){
   });
   $('gotoInput').value = ''; $('gotoInput').max = pages.filter(p => !p.paper).length;
   $('pagesPanel').classList.add('show');
-  box.children[cur].scrollIntoView({block:'center'});
+  const cb = box.querySelector(`button[data-i="${cur}"]`); if(cb) cb.scrollIntoView({block:'center'});
 }
 function stepPage(d){                     // ok tuşları: bir önceki / sonraki sayfaya geç (odak modunda kapalı)
   if(!pages.length || focus) return;
@@ -2694,9 +2856,9 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 <script>
 /* Ayarlar: hepsi cihazda saklanır (localStorage) */
 (function(){
-  var DEF={dock:'auto',lang:((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'),pos:'tr',size:'m',mode:'auto',pen:'off',wake:'on',lock:'on',sound:'on',theme:'light',ink:'off'};
-  var KEY={dock:'set_dock',lang:'set_lang',pos:'fab_pos',size:'set_size',mode:'set_mode',pen:'set_pen',wake:'set_wake',lock:'set_lock',sound:'set_sound',theme:'set_theme',ink:'set_ink'};
-  var OK={dock:['auto','on'],lang:['tr','en'],pos:['tr','br','bl'],size:['s','m','l'],mode:['auto','q','p','u'],pen:['on','off'],wake:['on','off'],lock:['on','off'],sound:['on','off'],theme:['light','night'],ink:['on','off']};
+  var DEF={dock:'auto',lang:((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'),pos:'tr',size:'m',mode:'auto',pen:'off',wake:'on',lock:'on',sound:'on',theme:'light',ink:'off',ui:'adv',slider:'on'};
+  var KEY={dock:'set_dock',lang:'set_lang',pos:'fab_pos',size:'set_size',mode:'set_mode',pen:'set_pen',wake:'set_wake',lock:'set_lock',sound:'set_sound',theme:'set_theme',ink:'set_ink',ui:'set_ui',slider:'set_slider'};
+  var OK={dock:['auto','on'],lang:['tr','en'],pos:['tr','br','bl'],size:['s','m','l'],mode:['auto','q','p','u'],pen:['on','off'],wake:['on','off'],lock:['on','off'],sound:['on','off'],theme:['light','night'],ink:['on','off'],ui:['basic','adv'],slider:['on','off']};
   function get(k){ var v=null; try{ v=lsGet(KEY[k]); }catch(e){} return OK[k].indexOf(v)>=0 ? v : DEF[k]; }
   function put(k,v){ try{ lsSet(KEY[k],v); }catch(e){} }
   var body=document.body, root=document.documentElement;
@@ -2725,12 +2887,20 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
       body.classList.toggle('plainbg',perf);
       if(typeof scheduleRender==='function') try{ scheduleRender(); }catch(e){}
     }
-    if(k==='pen'){ body.classList.toggle('penonly',v==='on');
-      var pt=document.getElementById('penToggle'); if(pt) pt.setAttribute('aria-pressed',v==='on'?'true':'false'); }
     if(k==='theme'){ root.classList.toggle('night',v==='night');
       var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content',v==='night'?'#14171c':'#f6f1e4'); }
     if(k==='ink'){ if(window.__setInk) window.__setInk(v==='on'); }
     if(k==='wake') wake();
+    if(k==='ui'){
+      var was=body.classList.contains('basic'), b=v==='basic';
+      body.classList.toggle('basic',b);
+      if(b&&!was){
+        if(typeof resetAids==='function') resetAids();
+        if(['pen','hl','erase','laser','hand'].indexOf(tool)<0) setTool('pen'); else setTool(tool);
+      }
+      if(!b&&was){ if(menuLocked) openMenu(); }
+    }
+    if(k==='slider') body.classList.toggle('noslider',v==='off');
     if(k==='lock'){ body.classList.toggle('lockmode',v==='on'); if(window.__lockCenter) window.__lockCenter(); }
   }
   Object.keys(DEF).forEach(apply);
@@ -2738,7 +2908,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 
   /* Parmakla çizmeyi engelle (sadece kalem/fare çizer) */
   document.getElementById('viewer').addEventListener('pointerdown',function(e){
-    if(get('pen')==='on' && e.pointerType==='touch' && body.dataset.tool!=='hand' && e.target.closest && e.target.closest('.page svg')){ e.stopPropagation(); var n=Date.now(); if(typeof toast==='function' && n-(window.__penHint||0)>6000){ window.__penHint=n; toast('Kalem modu açık: parmak çizmez. Kapatmak için araç menüsündeki Kalem modu tuşuna bas.'); } }
+    if(false && e.pointerType==='touch' && body.dataset.tool!=='hand' && e.target.closest && e.target.closest('.page svg')){ e.stopPropagation(); var n=Date.now(); if(typeof toast==='function' && n-(window.__penHint||0)>6000){ window.__penHint=n; toast('Kalem modu açık: parmak çizmez. Kapatmak için araç menüsündeki Kalem modu tuşuna bas.'); } }
   },true);
 
   var box=document.getElementById('settings');
@@ -2771,20 +2941,20 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   document.getElementById('spanPlus').addEventListener('click',function(){ spanSet((parseInt(spIn.value,10)||1)+1); });
   spIn.addEventListener('change',function(){ spanSet(spIn.value); });
   spIn.addEventListener('input',function(){ var n=parseInt(spIn.value,10); if(n>0) spanSet(n); });
-  /* PDF bölüm büyüklüğü: 5 / 8 / 10 sayfa */
+  /* PDF bölüm büyüklüğü: 10-50 sayfa */
   var seSeg=document.getElementById('sectSeg');
-  function sectPaint(){ var c=window.__getSectionPages?window.__getSectionPages():8; seSeg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.dataset.n===c); }); }
+  function sectPaint(){ var c=window.__getSectionPages?window.__getSectionPages():10; seSeg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.dataset.n===c); }); }
   function sectSet(n){ if(window.__setSectionPages) window.__setSectionPages(n); sectPaint(); }
   seSeg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ sectSet(+b.dataset.n); }); });
   ['setBtn','setBtn2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(typeof closeMenus==='function') closeMenus(); show(true); }); });
   document.getElementById('setClose').addEventListener('click',function(){ show(false); });
-  document.getElementById('setReset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ put(k,DEF[k]); apply(k); }); spanSet(3); sectSet(8); paint(); });
+  document.getElementById('setReset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ put(k,DEF[k]); apply(k); }); spanSet(3); sectSet(10); paint(); });
   box.addEventListener('pointerdown',function(e){ if(e.target===box) show(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(info.classList.contains('show')) infoShow(false); else show(false); } });
 })();
 </script>
 <script>
-/* Açılışta yazı tipi uyarısı: 5 saniye geçilemez */
+/* Açılış: önce yazı tipi uyarısı (hemen geçilebilir), ardından ders modu sorusu */
 (function(){
   var w=document.getElementById('fontWarn'), ok=document.getElementById('fontWarnOk'), list=document.getElementById('fontWarnList');
   w.classList.add('show');
@@ -2795,12 +2965,22 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
       .then(function(r){ var bad=r.filter(Boolean); list.textContent = bad.length ? 'Şu an yüklenemeyen: '+bad.join(', ') : ''; });
   }
   names();
-  var n=5, t=setInterval(function(){
-    n--; if(n>0){ ok.textContent='Anladım ('+n+')'; return; }
-    clearInterval(t); ok.disabled=false; ok.textContent='Anladım';
-  },1000);
-  ok.addEventListener('click',function(){ if(!ok.disabled) w.classList.remove('show'); });
-  document.addEventListener('keydown',function(e){ if(w.classList.contains('show')&&!ok.disabled&&(e.key==='Enter'||e.key==='Escape')) w.classList.remove('show'); });
+  var ask=document.getElementById('modeAsk');
+  function next(){
+    w.classList.remove('show');
+    var cur=document.body.classList.contains('basic')?'basic':'adv';
+    ask.querySelectorAll('[data-v]').forEach(function(b){ b.classList.toggle('on',b.dataset.v===cur); });
+    ask.classList.add('show');
+  }
+  ok.addEventListener('click',next);
+  ask.addEventListener('click',function(e){
+    var b=e.target.closest('[data-v]'); if(!b) return;
+    window.__setSetting('ui',b.dataset.v); ask.classList.remove('show');
+  });
+  document.addEventListener('keydown',function(e){
+    if(w.classList.contains('show')&&(e.key==='Enter'||e.key==='Escape')){ e.preventDefault(); next(); }
+    else if(ask.classList.contains('show')&&e.key==='Escape') ask.classList.remove('show');
+  });
 })();
 </script>
 <script>
@@ -2808,6 +2988,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 (function(){
   var EN={
   'Eğitim Sitesi – PDF Okuyucu':'Tunga Mind','PDF / Foto':'PDF / Photo','PDF veya fotoğraf aç':'Open PDF or photo',
+  'Ders modu':'Lesson mode','Basic: sözel dersler için sade araçlar. Gelişmiş: sayısal dersler için tüm araçlar.':'Basic: simple tools for verbal classes. Advanced: all tools for math and science classes.','Hangi modda başlayalım?':'Which mode do you want to start in?','Ders modu seçimi':'Lesson mode selection','Sözel dersler':'Verbal classes','Sayısal dersler':'Math and science classes','Kalem, fosforlu kalem, silgi, lazer, renk, kalınlık, yapay zeka ve Tümünü Sil':'Pen, highlighter, eraser, laser, color, thickness, AI and Delete all','Tüm araçlar: şekiller, cetvel, pergel, açıölçer, yapay zeka':'All tools: shapes, ruler, compass, protractor, AI','Sonradan Ayarlar > Genel > Ders modu kısmından değiştirebilirsin.':'You can change this later in Settings > General > Lesson mode.','Geç':'Skip','Tümünü Sil':'Delete all','Tüm sayfalardaki çizimleri sil':'Delete the drawings on all pages','Silinecek çizim yok':'No drawings to delete','Tüm çizimler silindi (Geri al ile döner)':'All drawings deleted (Undo brings them back)',
   'Ses efektleri':'Sound effects','Yazı tipi uyarısı':'Font warning',"Bazı PDF'lerdeki yazı tipleri (fontlar) bu cihazda görünmeyebilir. Yazılar eksik çıksa da uygulama normal çalışır, çizim ve araçlar etkilenmez.":'Some fonts in PDFs may not show on this device. Even if text is missing, the app works normally and drawing and tools are unaffected.',"Örnek: PDF'de bazı yazılar görünmeyebilir.":'Example: some text in a PDF may not show.','İpucu: sayfayı Ctrl+F5 ile yenilemek ve güncel bir Chrome kullanmak çoğu zaman düzeltir.':'Tip: refreshing with Ctrl+F5 and using an up-to-date Chrome usually fixes it.','Anladım':'Got it','Kilit modu':'Lock mode','Genel':'General','Gelişmiş':'Advanced','Önceki sayfa':'Previous page','Sonraki sayfa':'Next page','Küçük sürgü alanı (sayfa)':'Small slider range (pages)','PDF bölüm büyüklüğü (sayfa)':'PDF section size (pages)',"Büyük PDF'lerde her bölümde kaç sayfa olacağı.":'How many pages each section of a large PDF holds.','Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.':'How many pages the small slider moves across. Minimum 3. The knob returns to center on release.','Deneysel Kalem Motoru':'Experimental Ink Engine','Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.':'Enables an alternative drawing engine on low-performance smartboards.','Şimdi Etkinleştir':'Enable now','Şimdilik Vazgeç':'Not now',
   'Tunga Mind, düşük donanımlı akıllı tahtalarda kalem performansını artırmak amacıyla deneysel bir çizim motoru geliştirdi.':'Tunga Mind has developed an experimental drawing engine to improve pen performance on low-end smartboards.','Bu özellik, kalem gecikmelerini ve çizim takılmalarını azaltmak için farklı bir çizim yöntemi kullanır.':'This feature uses a different drawing method to reduce pen lag and stutter.','Özellik henüz test aşamasındadır. Bazı cihazlarda beklenmedik davranışlar veya görsel farklılıklar oluşabilir.':'The feature is still being tested. Some devices may show unexpected behavior or visual differences.',"Deneyerek Tunga Mind'ın gelişimine katkıda bulunabilirsiniz.":'By trying it you can help Tunga Mind improve.','Uzaklaştır':'Zoom out','Yakınlaştır':'Zoom in','Ayarlar':'Settings','Sayfada gezin':'Navigate pages','Sayfa içinde gezin':'Navigate within page','Sürgü modu':'Slider mode','Sürgü modu: tüm sayfalar / tek sayfa':'Slider mode: all pages / single page','Sürgü: tek sayfa (%20 fazlalıklı)':'Slider: single page (+20% extra)','Sürgü: tüm sayfalar':'Slider: all pages','Tümü':'All','Sayfa':'Page','Menü':'Menu',
   'Kalem':'Pen','Fosforlu kalem':'Highlighter','Silgi':'Eraser','Lazer işaretçi':'Laser pointer','Seç / taşı':'Select / move','Kaydır':'Pan',
@@ -2819,7 +3000,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   'Sayfayı temizle':'Clear page','Sayfalar':'Pages','Boş / kareli sayfa ekle':'Add blank / grid page','Perde':'Curtain','Süre':'Timer',
   'Tam ekran':'Full screen','Menünün yerini değiştir':'Move menu','Sayfa no':'Page no.','Sayfayı sil':'Delete page',
   'Kalınlık':'Thickness','Matematik':'Math','Çok hafif':'Ultra light','Çok hafif:':'Ultra light:','her şey kapalı, sayfa daha düşük çözünürlükte çizilir. Çok güçsüz tahtalar için.':'everything is off and pages are drawn at a lower resolution. For very weak boards.','Alt çubuk':'Bottom bar','Otomatik gizle':'Auto-hide','Hep açık':'Always open','Alt çubuğu aç':'Open bottom bar','Alt çubuğu açar, birkaç saniye kullanılmazsa kendiliğinden gizlenir':'Opens the bottom bar, it hides itself when unused for a few seconds','Kalem modu':'Pen mode','Menüyü kilitle':'Lock menu','Menü kilitli: yazarken kapanmaz':'Menu locked: stays open while you write','Menü kilidi açıldı':'Menu unlocked','Bölümü yükle':'Load section','Yükleniyor…':'Loading…','Bölüm yüklenemedi':'Could not load the section','Büyük PDF: sayfalar 5’erli bölümlere ayrıldı':'Large PDF: pages are split into sections of 5','Kalem modu açık: sadece kalem çizer, parmak kaydırır':'Pen mode on: only the pen draws, fingers scroll','Kalem modu kapalı: parmak da çizer':'Pen mode off: fingers draw too','Kalem modu açık: parmak çizmez. Kapatmak için araç menüsündeki Kalem modu tuşuna bas.':'Pen mode is on: fingers do not draw. To turn it off, tap Pen mode in the tools menu.','Sadece kalem çizer, parmak kaydırır':'Only the pen draws, fingers scroll','Matematik modu':'Math mode','Matematik modu açık: çizgi, şekil ve ölçü araçları kullanılabilir':'Math mode on: line, shape and measuring tools are available','Matematik modu kapalı':'Math mode off','Bölgeyi çöz':'Solve region','Tüm sayfa':'Whole page',
-  'Menü yeri':'Menu position','Sağ üst':'Top right','Sağ alt':'Bottom right','Sol alt':'Bottom left',
+  'Menü yeri':'Menu position','Sol sürgü':'Left slider','Sayfada gezinme sürgüsü. Kapatınca gizlenir, buradan tekrar açılır.':'Page navigation slider. Hidden when off; turn it back on here.','Sağ üst':'Top right','Sağ alt':'Bottom right','Sol alt':'Bottom left',
   'Tuş boyutu':'Button size','Küçük':'Small','Normal':'Normal','Büyük':'Large','Mod':'Mode','Kalite':'Quality','Performans':'Performance',
   'Sadece kalemle çiz':'Draw with pen only','Kapalı':'Off','Açık':'On','Ekran uyumasın':'Keep screen awake','Dil':'Language',
   'Tuş boyutu:':'Button size:','akıllı tahtada "Büyük", telefonda "Küçük" iyi olur.':'"Large" suits a smartboard, "Small" suits a phone.',
@@ -3125,7 +3306,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
     if(id==='setReset') return ['reset'];
     if(b.closest('#settings .seg')) return ['option',index(b)];
     if(b.classList.contains('sw')) return ['color',index(b)];
-    if(id==='penToggle'||id==='mathToggle') return [b.getAttribute('aria-pressed')==='true'?'off':'on'];
+    if(id==='mathToggle') return [b.getAttribute('aria-pressed')==='true'?'off':'on'];
     if(id==='aiBtn'||id==='checkBtn'||id==='focusSolve'||id==='hintMore'||id==='hintFull') return ['ai'];
     if(b.classList.contains('tool')) return ['tool'];
     if(k==='undo') return ['undo'];
@@ -3158,9 +3339,11 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 body.lockmode,body.lockmode #viewer,body.lockmode #dock,body.lockmode #topLeft,body.lockmode .menu,body.lockmode #fab{touch-action:manipulation}
 body.lockmode .page,body.lockmode .page *,body.lockmode #dock,body.lockmode .menu,body.lockmode #fab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body.lockmode:not([data-tool="hand"]) .page svg{touch-action:none}
-/* Kilit: kâğıt sürüklenmez / kaymaz; sayfa gezinme sol kaydırıcı ve alt çubuk ile, zoom sadece + / − ile */
-body.lockmode #viewer{overflow:hidden;touch-action:none;overscroll-behavior:none}
-body.lockmode .page,body.lockmode .page svg,body.lockmode .page canvas{touch-action:none}
+/* Kilit: kâğıt yana kaymaz, zoom yalnızca + / − ile. Parmakla YALNIZCA aşağı-yukarı kaydırma serbest (pan-y: yatay sürükleme ve iki parmak zoom kapalı) */
+body.lockmode #viewer{overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:none}
+body.lockmode .page,body.lockmode .page canvas{touch-action:pan-y}
+body.lockmode .page svg{touch-action:none}
+body.lockmode[data-tool="hand"] .page svg{touch-action:pan-y}
 
 /* ---------- GECE MODU ---------- */
 html.night{color-scheme:dark;
@@ -3171,7 +3354,8 @@ html.night .page,html.night #thumbs .tp{background:#fff;filter:invert(.92) hue-r
 html.night.lite .page,html.night.lite #thumbs .tp{filter:brightness(.8)}
 html.night #schoolBg{background:#14171c} html.night #schoolBg svg{opacity:.18}
 html.night #empty,html.night #lock,html.night #aiSheet,html.night #settings .abox,html.night #tip,html.night #tip::after,html.night #dockHandle,html.night .pop{background:#1f242c}
-html.night #pagesPanel{background:#14171cf5}
+html.night #pagesPanel{background:#14171c}
+body.pages-open #viewer{visibility:hidden}
 html.night #pagesPanel input,html.night #lock input,html.night #keyRow input{background:#2a303a;color:var(--text)}
 html.night .btn:hover,html.night .pop button:hover,html.night #focusBar button:hover,html.night #aiActions button:hover,html.night #empty .row button:hover,html.night #timerBox button:hover{background-color:#2f3642}
 html.night #aiSheet img{background:#fff}
@@ -3209,7 +3393,7 @@ html.night .sol-note{color:#e9eefc}
   if(viewer){ viewer.addEventListener('scroll',center,{passive:true}); window.addEventListener('resize',center); }
   document.addEventListener('click',function(e){ if(on()&&e.target.closest&&e.target.closest('#zoomIn,#zoomOut')) setTimeout(center,0); },true);
   setTimeout(center,300);
-  document.addEventListener('wheel',function(e){ if(on()&&!ok(e)&&viewer&&viewer.contains(e.target)) e.preventDefault(); },{passive:false});
+  /* fare tekerleği kilit modunda da sayfayı kaydırır (Ctrl+tekerlek yakınlaştırması yukarıda kapalı kalır) */
   var lastTap=0;
   document.addEventListener('touchend',function(e){ if(!on()||ok(e)) return; var n=Date.now(); if(n-lastTap<300&&e.cancelable&&!(e.target.closest&&e.target.closest('button,.tool,.sw,a'))) e.preventDefault(); lastTap=n; },{passive:false});
   document.addEventListener('contextmenu',function(e){ if(on()&&!ok(e)){ e.preventDefault(); e.stopPropagation(); } },true);
@@ -3218,6 +3402,17 @@ html.night .sol-note{color:#e9eefc}
   document.addEventListener('mousedown',function(e){ if(on()&&(e.button===3||e.button===4)) e.preventDefault(); },true);
   document.addEventListener('mouseup',function(e){ if(on()&&(e.button===3||e.button===4)){ e.preventDefault(); e.stopPropagation(); } },true);
   if(history.pushState){ try{ history.pushState({k:1},''); }catch(e){} window.addEventListener('popstate',function(){ if(on()){ try{ history.pushState({k:1},''); }catch(e){} } }); }
+  /* Kalem modu + kilit: svg'de touch-action none (kalem/ince cisim çizebilsin), parmak ise elle yalnızca dikey kaydırır */
+  var pan=null;
+  if(viewer){
+    viewer.addEventListener('pointerdown',function(e){
+      if(!on()||e.pointerType!=='touch'||body.dataset.tool==='hand'||!body.classList.contains('penonly')) return;
+      if(!(e.target.closest&&e.target.closest('.page svg'))) return;
+      pan={id:e.pointerId,y:e.clientY};
+    },true);
+    document.addEventListener('pointermove',function(e){ if(pan&&e.pointerId===pan.id){ viewer.scrollTop-=e.clientY-pan.y; pan.y=e.clientY; } },true);
+    ['pointerup','pointercancel'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(pan&&e.pointerId===pan.id) pan=null; },true); });
+  }
   /* Donma koruması: takılı kalan iki parmak / sürükleme / menü durumlarını temizle */
   function reset(){
     try{ if(typeof pinch!=='undefined') pinch=null; }catch(e){}
