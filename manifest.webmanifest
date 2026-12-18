@@ -1,0 +1,18 @@
+{
+  "name": "Tunga Mind",
+  "short_name": "Tunga Mind",
+  "description": "Akıllı tahta ve yapay zekâ destekli ders uygulaması",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f1e4",
+  "theme_color": "#f6f1e4",
+  "lang": "tr",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
