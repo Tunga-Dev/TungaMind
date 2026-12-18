@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#f6f1e4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Tunga Mind</title>
 <style>
   :root{
@@ -438,7 +441,7 @@
   #tip small{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--muted)}
   #tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:11px;height:11px;margin-left:-6px;background:#fffdf7;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
   #tip.below::after{bottom:auto;top:-6px;transform:rotate(225deg)}
-  html.lite #tip{transition:none}
+  html.lite:not(.fxanim) #tip{transition:none}
   /* ---- Alt çubuk: sade, kayarak açılır / gizlenir ---- */
   #dock{transition:transform .26s var(--ease),opacity .2s ease,visibility 0s}
   #dock.min{--dy:calc(100% + 16px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .26s var(--ease),opacity .2s ease,visibility 0s .26s}
@@ -463,9 +466,9 @@
   html.ultra body{text-rendering:optimizeSpeed}
   html.ultra .spin{animation:sp .8s linear infinite!important}
   /* Zayıf cihaz: sadece süs animasyonları kapanır. Menülerin kayarak açılması (orijinal) HER ZAMAN çalışır */
-  html.lite *,html.lite *::before,html.lite *::after{animation:none!important}
+  html.lite:not(.fxanim) *,html.lite:not(.fxanim) *::before,html.lite:not(.fxanim) *::after{animation:none!important}
   html.lite .spin{animation:sp .8s linear infinite!important}
-  html.lite .btn,html.lite .tool,html.lite .sw,html.lite #dock button,html.lite #empty .row button,html.lite .pop button,html.lite #focusBar button,html.lite #aiActions button,html.lite #timerBox button{transition:none!important}
+  html.lite:not(.fxanim) .btn,html.lite:not(.fxanim) .tool,html.lite:not(.fxanim) .sw,html.lite:not(.fxanim) #dock button,html.lite:not(.fxanim) #empty .row button,html.lite:not(.fxanim) .pop button,html.lite:not(.fxanim) #focusBar button,html.lite:not(.fxanim) #aiActions button,html.lite:not(.fxanim) #timerBox button{transition:none!important}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important}
     .spin{animation:sp .8s linear infinite!important}
@@ -603,7 +606,7 @@
   #toolsMenu #aiBtn .tl,#toolsMenu #checkBtn .tl{position:relative;z-index:1}
   #toolsMenu #aiBtn.active,#toolsMenu #checkBtn.active{border-color:#fff;outline:2px solid #2b2a26}
   @media (prefers-reduced-motion:reduce){#toolsMenu #aiBtn,#toolsMenu #checkBtn,#focusSolve,#toolsMenu #aiBtn::after,#toolsMenu #checkBtn::after,#focusSolve::after,#toolsMenu #aiBtn svg,#toolsMenu #checkBtn svg,#focusSolve svg{animation:none}}
-  html.lite #toolsMenu #aiBtn,html.lite #toolsMenu #checkBtn,html.lite #focusSolve,html.lite #toolsMenu #aiBtn::after,html.lite #toolsMenu #checkBtn::after,html.lite #focusSolve::after,html.lite #toolsMenu #aiBtn svg,html.lite #toolsMenu #checkBtn svg,html.lite #focusSolve svg{animation:none}
+  html.lite:not(.fxanim) #toolsMenu #aiBtn,html.lite:not(.fxanim) #toolsMenu #checkBtn,html.lite:not(.fxanim) #focusSolve,html.lite:not(.fxanim) #toolsMenu #aiBtn::after,html.lite:not(.fxanim) #toolsMenu #checkBtn::after,html.lite:not(.fxanim) #focusSolve::after,html.lite:not(.fxanim) #toolsMenu #aiBtn svg,html.lite:not(.fxanim) #toolsMenu #checkBtn svg,html.lite:not(.fxanim) #focusSolve svg{animation:none}
 
   /* ===== Şekiller ve matematik araçları: sağda dikey çubuk ===== */
   #toolsMenu .mathHint{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.3}
@@ -731,7 +734,7 @@
 <div id="focusBar"><button id="focusSolve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg>Bölgeyi çöz</button><button id="focusExit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Tüm sayfa</button></div>
 <div id="settings" aria-hidden="true"><div class="abox" role="dialog" aria-label="Ayarlar">
   <h2>Ayarlar</h2>
-  <div class="stabs" role="tablist"><button type="button" class="on" data-tab="gen" role="tab">Genel</button><button type="button" data-tab="adv" role="tab">Gelişmiş</button></div>
+  <div class="stabs" role="tablist"><button type="button" class="on" data-tab="gen" role="tab">Genel</button><button type="button" data-tab="adv" role="tab">Gelişmiş</button><button type="button" data-tab="opt" role="tab">Optimizasyon</button></div>
   <div class="spane on" data-pane="gen"><div class="srow"><span>Ders modu<small>Basic: sözel dersler için sade araçlar. Gelişmiş: sayısal dersler için tüm araçlar.</small></span><div class="seg" data-key="ui"><button data-v="basic">Basic</button><button data-v="adv">Gelişmiş</button></div></div><div class="srow"><span>Tuş boyutu</span><div class="seg" data-key="size"><button data-v="s">Küçük</button><button data-v="m">Normal</button><button data-v="l">Büyük</button></div></div><div class="srow"><span>Tema</span><div class="seg" data-key="theme"><button data-v="light">Açık</button><button data-v="night">Gece</button><button data-v="soft">Yumuşak</button></div></div><div class="srow"><span>Dil</span><div class="seg" data-key="lang"><button data-v="tr">Türkçe</button><button data-v="en">English</button></div></div><div class="srow"><span>Alt çubuk</span><div class="seg" data-key="dock"><button data-v="auto">Otomatik gizle</button><button data-v="on">Hep açık</button></div></div><div class="srow"><span>Ses efektleri</span><div class="seg" data-key="sound"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Ekran uyumasın</span><div class="seg" data-key="wake"><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div></div>
   <div class="spane" data-pane="adv"><div class="srow"><span>Mod</span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Kilit modu</span><div class="seg" data-key="lock"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div><div class="srow"><span>Küçük sürgü alanı (sayfa)<small>Küçük sürgünün kaç sayfalık pencerede gezeceği. En az 3. Bırakınca düğme ortaya döner.</small></span><div class="stepper" id="spanStep"><button type="button" id="spanMinus" aria-label="Azalt">&minus;</button><input id="spanInput" type="number" min="3" max="99" step="1" inputmode="numeric" value="3" aria-label="Sayfa sayısı"><button type="button" id="spanPlus" aria-label="Artır">+</button></div></div><div class="srow" style="display:none"><span>PDF bölüm büyüklüğü (sayfa)<small>Büyük PDF'lerde her bölümde kaç sayfa olacağı.</small></span><div class="segs" id="sectSeg"><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button><button type="button" data-n="40">40</button><button type="button" data-n="50">50</button></div></div><div class="srow srowInk"><span>Deneysel Kalem Motoru <em class="expTag">EXPERIMENTAL</em><small>Düşük performanslı akıllı tahtalarda alternatif çizim motorunu etkinleştirir.</small></span><div class="seg" data-key="ink"><button data-v="off">Kapalı</button><button data-v="on">Açık</button></div></div>
   <div class="shint">
@@ -740,6 +743,7 @@
     <b>Çok hafif:</b> her şey kapalı, sayfa daha düşük çözünürlükte çizilir. Çok güçsüz tahtalar için.<br>    
     <b>Kilit modu:</b> tarayıcı yakınlaştırması (iki parmak, Ctrl+tekerlek, Ctrl +/-) ve sağ tık menüsü kapanır. Yakınlaştırma sadece sitedeki +/- tuşlarıyla olur.
   </div></div>
+<div class="spane" data-pane="opt"><div class="shint" id="optInfo" style="margin:0 0 8px"></div><div class="srow"><span>Ana mod<small>Aşağıdaki ayarlar "Mod'a göre" iken bu moda uyar. Tek tek değiştirirsen o ayar moddan bağımsız olur.</small></span><div class="seg" data-key="mode"><button data-v="q">Kalite</button><button data-v="p">Performans</button><button data-v="u">Çok hafif</button></div></div><div class="srow"><span>Animasyonlar<small>Parlayan düğmeler, kayma ve geçiş efektleri.</small></span><div class="seg" data-key="oanim"><button data-v="auto">Mod'a göre</button><button data-v="on">Açık</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Gölgeler<small>Menü, panel ve sayfa gölgeleri.</small></span><div class="seg" data-key="oshadow"><button data-v="auto">Mod'a göre</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Bulanıklık<small>Ekran kartını yorar. Kapalıyken Odak Blur, bulanık yerine yarı saydam perde olur.</small></span><div class="seg" data-key="oblur"><button data-v="auto">Mod'a göre</button><button data-v="off">Kapalı</button></div></div><div class="srow"><span>Gece modu sayfası<small>Koyu: sayfa ters çevrilir, ekran kartını en çok yoran budur. Karartılmış: sayfa beyaz kalır, hafifçe kısılır.</small></span><div class="seg" data-key="onight"><button data-v="auto">Mod'a göre</button><button data-v="full">Koyu</button><button data-v="light">Karartılmış</button></div></div><div class="srow"><span>Fosforlu kalem<small>Hızlı: yazının üstüne saydam boyar, karışım efekti kullanmaz.</small></span><div class="seg" data-key="ohl"><button data-v="auto">Gerçekçi</button><button data-v="fast">Hızlı</button></div></div><div class="srow"><span>Sayfa netliği<small>Düşük: bellek ve ekran kartı yükü azalır, ince yazılar biraz yumuşar.</small></span><div class="seg" data-key="ores"><button data-v="auto">Mod'a göre</button><button data-v="high">Yüksek</button><button data-v="mid">Orta</button><button data-v="low">Düşük</button></div></div><div class="srow"><span>Bellekte tutulan sayfa<small>Az: ekrandan uzak sayfalar hemen bırakılır. Geri dönünce yeniden çizilir.</small></span><div class="seg" data-key="omem"><button data-v="auto">Mod'a göre</button><button data-v="few">Az</button><button data-v="mid">Orta</button><button data-v="many">Çok</button></div></div><div class="srow" style="gap:6px;flex-wrap:wrap"><button class="btn" id="optFree" type="button">Belleği şimdi boşalt</button><button class="btn" id="optAuto" type="button">Hepsi "Mod'a göre"</button><button class="btn" id="optMin" type="button">En hafif ayar</button></div></div>
   <div class="imza">Tunga Mind</div>
   <div class="sbtns"><button class="btn" id="repOpen">Sorun bildir</button><button class="btn" id="setReset">Sıfırla</button><button class="btn big" id="setClose">Tamam</button></div>
 </div></div>
@@ -1785,17 +1789,22 @@ let rT;
 function renderVisible(){
   if(!pages.length || document.body.classList.contains('pages-open')) return;
   const vr = viewer.getBoundingClientRect(), mid = vr.top + vr.height/2;
-  const root = document.documentElement, U = root.classList.contains('ultra'), L = root.classList.contains('lite'), MG = U ? 250 : L ? 450 : 700;
-  const dpr = U ? 1 : L ? 1.25 : Math.min(window.devicePixelRatio||1, 2);          // zayıf tahtada daha az piksel
-  const maxPx = U ? 2.5e6 : L ? 3.5e6 : 5e6;                                       // bir sayfa tuvalinin en çok pikseli
+  const root = document.documentElement, U = root.classList.contains('ultra'), L = root.classList.contains('lite');
+  let MG = U ? 250 : L ? 450 : 700, REL = U||L ? 1500 : 2500;
+  let dpr = U ? 1 : L ? 1.25 : Math.min(window.devicePixelRatio||1, 2);          // zayıf tahtada daha az piksel
+  let maxPx = U ? 2.5e6 : L ? 3.5e6 : 5e6;
+  const O = window.__opt || {};                                                     // Ayarlar > Optimizasyon
+  if(O.mem === 'few'){ MG = 250; REL = 1200; } else if(O.mem === 'mid'){ MG = 450; REL = 1500; } else if(O.mem === 'many'){ MG = 700; REL = 2500; }
+  if(O.res === 'high'){ dpr = Math.min(window.devicePixelRatio||1, 2); maxPx = 5e6; } else if(O.res === 'mid'){ dpr = 1.25; maxPx = 3.5e6; } else if(O.res === 'low'){ dpr = 1; maxPx = 2.5e6; }
+  if(window.__freeNow) REL = MG;                                       // bir sayfa tuvalinin en çok pikseli
   const big = Math.max(...pages.map(p => p.W*p.H)), side = Math.max(...pages.map(p => Math.max(p.W, p.H)));
-  const want = Math.min(zoom*dpr, (U ? 2048 : 4096)/side, Math.sqrt(maxPx/big));
+  const want = Math.min(zoom*dpr, (U || O.res === 'low' ? 2048 : 4096)/side, Math.sqrt(maxPx/big));
   const need = [], autoLoad = [];
   for(const p of pages){
     const r = p.el.getBoundingClientRect(), shown = p.el.style.display !== 'none';
     const near = p.paper ? shown : shown && r.bottom > vr.top - MG && r.top < vr.bottom + MG;
     if(!near){
-      if(p.scale && (!shown || r.bottom < vr.top - (U||L ? 1500 : 2500) || r.top > vr.bottom + (U||L ? 1500 : 2500))){ if(p.task) p.task.cancel(); p.canvas.width = p.canvas.height = 0; p.scale = 0; p.token = (p.token||0)+1; try{ if(p.pg && p.pg.cleanup) p.pg.cleanup(); }catch(_){} }
+      if(p.scale && (!shown || r.bottom < vr.top - REL || r.top > vr.bottom + REL)){ if(p.task) p.task.cancel(); p.canvas.width = p.canvas.height = 0; p.scale = 0; p.token = (p.token||0)+1; try{ if(p.pg && p.pg.cleanup) p.pg.cleanup(); }catch(_){} }
       continue;
     }
     if(p.stub){ autoLoad.push(p); }
@@ -1808,6 +1817,9 @@ function renderVisible(){
   rQueue = need;
   pumpRender();
 }
+/* Ayarlar > Optimizasyon: ekrandan uzak sayfaların belleğini hemen bırak / kullanımı göster */
+window.__freeMem = function(){ window.__freeNow = true; try{ renderVisible(); } finally { window.__freeNow = false; } };
+window.__memInfo = function(){ let n = 0, b = 0; for(const p of pages){ if(p.canvas && p.canvas.width){ n++; b += p.canvas.width * p.canvas.height * 4; } } return {n, mb:Math.round(b/1048576)}; };
 let rQueue = [], rActive = 0;
 function pumpRender(){                                                              // aynı anda en çok 2 (çok hafifte 1) sayfa çizilir
   const max = document.documentElement.classList.contains('ultra') ? 1 : 2;
@@ -3338,9 +3350,9 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
 <script>
 /* Ayarlar: hepsi cihazda saklanır (localStorage) */
 (function(){
-  var DEF={dock:'auto',lang:((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'),pos:'tr',size:'m',mode:'auto',pen:'off',wake:'on',lock:'on',sound:'on',theme:'light',ink:'on',ui:'adv',slider:'on'};
-  var KEY={dock:'set_dock',lang:'set_lang',pos:'fab_pos',size:'set_size',mode:'set_mode',pen:'set_pen',wake:'set_wake',lock:'set_lock',sound:'set_sound',theme:'set_theme',ink:'set_ink',ui:'set_ui',slider:'set_slider'};
-  var OK={dock:['auto','on'],lang:['tr','en'],pos:['tr','br','bl'],size:['s','m','l'],mode:['auto','q','p','u'],pen:['on','off'],wake:['on','off'],lock:['on','off'],sound:['on','off'],theme:['light','night','soft'],ink:['on','off'],ui:['basic','adv'],slider:['on','off']};
+  var DEF={dock:'auto',lang:((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'),pos:'tr',size:'m',mode:'auto',pen:'off',wake:'on',lock:'on',sound:'on',theme:'light',ink:'on',ui:'adv',slider:'on',oanim:'auto',oshadow:'auto',oblur:'auto',onight:'auto',ohl:'auto',ores:'auto',omem:'auto'};
+  var KEY={dock:'set_dock',lang:'set_lang',pos:'fab_pos',size:'set_size',mode:'set_mode',pen:'set_pen',wake:'set_wake',lock:'set_lock',sound:'set_sound',theme:'set_theme',ink:'set_ink',ui:'set_ui',slider:'set_slider',oanim:'set_oanim',oshadow:'set_oshadow',oblur:'set_oblur',onight:'set_onight',ohl:'set_ohl',ores:'set_ores',omem:'set_omem'};
+  var OK={dock:['auto','on'],lang:['tr','en'],pos:['tr','br','bl'],size:['s','m','l'],mode:['auto','q','p','u'],pen:['on','off'],wake:['on','off'],lock:['on','off'],sound:['on','off'],theme:['light','night','soft'],ink:['on','off'],ui:['basic','adv'],slider:['on','off'],oanim:['auto','on','off'],oshadow:['auto','off'],oblur:['auto','off'],onight:['auto','full','light'],ohl:['auto','fast'],ores:['auto','high','mid','low'],omem:['auto','few','mid','many']};
   function get(k){ var v=null; try{ v=lsGet(KEY[k]); }catch(e){} return OK[k].indexOf(v)>=0 ? v : DEF[k]; }
   function put(k,v){ try{ lsSet(KEY[k],v); }catch(e){} }
   var body=document.body, root=document.documentElement;
@@ -3352,6 +3364,16 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   }
   document.addEventListener('visibilitychange',wake);
   document.addEventListener('pointerdown',wake,{passive:true});
+  var OPTK=['oanim','oshadow','oblur','onight','ohl','ores','omem'];
+  function applyOpt(){
+    var g=get, c=root.classList;
+    c.toggle('noanim',g('oanim')==='off'); c.toggle('fxanim',g('oanim')==='on');
+    c.toggle('noshadow',g('oshadow')==='off'); c.toggle('noblur',g('oblur')==='off');
+    c.toggle('nightfull',g('onight')==='full'); c.toggle('nightlite',g('onight')==='light');
+    c.toggle('nohlblend',g('ohl')==='fast');
+    window.__opt={res:g('ores')==='auto'?'':g('ores'), mem:g('omem')==='auto'?'':g('omem')};
+    if(typeof scheduleRender==='function') try{ scheduleRender(); }catch(e){}
+  }
   function apply(k){
     var v=get(k);
     if(k==='pos'){ if(typeof setPos==='function') setPos(v); }
@@ -3368,7 +3390,9 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
       root.classList.toggle('ultra',ultra);
       body.classList.toggle('plainbg',perf);
       if(typeof scheduleRender==='function') try{ scheduleRender(); }catch(e){}
+      applyOpt();
     }
+    if(OPTK.indexOf(k)>=0) applyOpt();
     if(k==='theme'){ root.classList.toggle('night',v==='night'); root.classList.toggle('soft',v==='soft');
       var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content',v==='night'?'#14171c':(v==='soft'?'#eef1f9':'#f6f1e4')); }
     if(k==='ink'){ if(window.__setInk) window.__setInk(v==='on'); }
@@ -3396,11 +3420,11 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   var box=document.getElementById('settings');
   function paint(){
     box.querySelectorAll('.seg').forEach(function(sg){
-      var cur=get(sg.dataset.key); if(cur==='auto') cur=root.classList.contains('ultra')?'u':root.classList.contains('lite')?'p':'q';
+      var kk=sg.dataset.key, cur=get(kk); if(kk==='mode' && cur==='auto') cur=root.classList.contains('ultra')?'u':root.classList.contains('lite')?'p':'q';
       sg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===cur); });
     });
   }
-  function show(v){ if(v){ paint(); if(window.__getSlideSpan) spIn.value=window.__getSlideSpan(); sectPaint(); } box.classList.toggle('show',v); box.setAttribute('aria-hidden',v?'false':'true'); }
+  function show(v){ if(v){ paint(); optInfoPaint(); if(window.__getSlideSpan) spIn.value=window.__getSlideSpan(); sectPaint(); } box.classList.toggle('show',v); box.setAttribute('aria-hidden',v?'false':'true'); }
   box.addEventListener('click',function(e){
     var b=e.target.closest('.seg button');
     if(b){ var k=b.parentNode.dataset.key;
@@ -3428,6 +3452,20 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   function sectPaint(){ var c=window.__getSectionPages?window.__getSectionPages():10; seSeg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.dataset.n===c); }); }
   function sectSet(n){ if(window.__setSectionPages) window.__setSectionPages(n); sectPaint(); }
   seSeg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ sectSet(+b.dataset.n); }); });
+  /* Optimizasyon sekmesi */
+  function optInfoPaint(){
+    var el=document.getElementById('optInfo'); if(!el) return;
+    var c=navigator.hardwareConcurrency, m=navigator.deviceMemory, t='Cihaz: '+(c?c+' çekirdek':'çekirdek sayısı bilinmiyor')+(m?', en az '+m+' GB bellek':'');
+    try{ if(window.__memInfo){ var i=window.__memInfo(); t+='\nÇizilmiş sayfa: '+i.n+' (yaklaşık '+i.mb+' MB)'; } }catch(e){}
+    el.style.whiteSpace='pre-line'; el.textContent=t;
+  }
+  function optSetAll(val){ OPTK.forEach(function(k){ var v=val[k]||'auto'; put(k,v); apply(k); }); paint(); }
+  document.getElementById('optAuto').addEventListener('click',function(){ optSetAll({}); });
+  document.getElementById('optMin').addEventListener('click',function(){ optSetAll({oanim:'off',oshadow:'off',oblur:'off',onight:'light',ohl:'fast',ores:'low',omem:'few'}); });
+  document.getElementById('optFree').addEventListener('click',function(){
+    if(window.__freeMem) window.__freeMem();
+    setTimeout(optInfoPaint,400); if(typeof toast==='function') toast('Ekrandan uzak sayfaların belleği boşaltıldı');
+  });
   ['setBtn','setBtn2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(typeof closeMenus==='function') closeMenus(); show(true); }); });
   document.getElementById('setClose').addEventListener('click',function(){ show(false); });
   document.getElementById('setReset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ put(k,DEF[k]); apply(k); }); spanSet(3); sectSet(10); paint(); });
@@ -3497,7 +3535,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   'Bu uygulamayı telefonda kullanmak için izin gerekir. Sana verilen kodu gir.':'Permission is required to use this app on a phone. Enter the code you were given.','Giriş':'Enter',
   'Yapay Zeka (Gemini)':'AI (Gemini)','Kapat':'Close','Kaydet':'Save','Seçilen alan':'Selected area',
   'Daha açık ipucu':'Clearer hint','Çözümü göster':'Show solution','Çözüm hazırlanıyor…':'Preparing the solution…','Çözüm':'Solution','Çözümü aç':'Open solution','✕ Kapat':'✕ Close','İşaretleri sil':'Clear marks',
-  'Boş sayfa':'Blank page','Düz':'Plain','Kareli':'Grid','Çizgili':'Lined','Kronometre':'Stopwatch','Özel…':'Custom…','dk':'min','sn':'sec','Başlat':'Start',
+  'Boş sayfa':'Blank page','Düz':'Plain','Kareli':'Grid','Çizgili':'Lined','Kronometre':'Stopwatch','Optimizasyon':'Optimization','Ana mod':'Main mode',"Aşağıdaki ayarlar \"Mod'a göre\" iken bu moda uyar. Tek tek değiştirirsen o ayar moddan bağımsız olur.":"These follow the main mode while set to \"Follow mode\". If you change one, it no longer depends on the mode.","Mod'a göre":'Follow mode','Animasyonlar':'Animations','Parlayan düğmeler, kayma ve geçiş efektleri.':'Glowing buttons, sliding and transition effects.','Gölgeler':'Shadows','Menü, panel ve sayfa gölgeleri.':'Menu, panel and page shadows.','Bulanıklık':'Blur','Ekran kartını yorar. Kapalıyken Odak Blur, bulanık yerine yarı saydam perde olur.':'Taxes the graphics card. When off, Focus Blur becomes a translucent curtain instead of a blur.','Gece modu sayfası':'Night mode page','Koyu':'Dark','Karartılmış':'Dimmed','Koyu: sayfa ters çevrilir, ekran kartını en çok yoran budur. Karartılmış: sayfa beyaz kalır, hafifçe kısılır.':'Dark: the page is inverted, which strains the graphics card most. Dimmed: the page stays white and is slightly dimmed.','Fosforlu kalem':'Highlighter','Gerçekçi':'Realistic','Hızlı':'Fast','Hızlı: yazının üstüne saydam boyar, karışım efekti kullanmaz.':'Fast: paints translucently over text without a blend effect.','Sayfa netliği':'Page sharpness','Yüksek':'High','Orta':'Medium','Düşük':'Low','Düşük: bellek ve ekran kartı yükü azalır, ince yazılar biraz yumuşar.':'Low: less memory and graphics load, fine text looks slightly softer.','Bellekte tutulan sayfa':'Pages kept in memory','Az':'Few','Çok':'Many','Az: ekrandan uzak sayfalar hemen bırakılır. Geri dönünce yeniden çizilir.':'Few: pages far from the screen are released at once and redrawn when you return.','Belleği şimdi boşalt':'Free memory now','Hepsi "Mod\'a göre"':'All "Follow mode"','En hafif ayar':'Lightest setting','Ekrandan uzak sayfaların belleği boşaltıldı':'Memory of off-screen pages was freed','Özel…':'Custom…','dk':'min','sn':'sec','Başlat':'Start',
   'Bu sayfadaki tüm çizimleri sil':'Delete all drawings on this page','Vazgeç':'Cancel','Git':'Go',
   'Dosya seç':'Choose file','PDF ya da fotoğraf aç':'Open a PDF or photo',
   'Sol üstten':'Press the','tuşuna bas ya da dosyayı buraya sürükle. Birden fazla fotoğraf seçersen sayfa sayfa dizilir.':'button at the top left or drag a file here. If you pick several photos, they are laid out page by page.',
@@ -3882,6 +3920,20 @@ html.night #timerBox.done{background:#b71c1c;color:#fff}
 html.night #qaDlg .abox,html.night #notesPanel .abox{background:#1f242c}
 html.night #qaText{background:#14171c;color:var(--text)}
 html.night #pagesPanel input{background:#2a303a;color:var(--text)}
+
+/* ---------- Optimizasyon ayarları ---------- */
+html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
+html.noanim .spin{animation:sp .8s linear infinite!important}
+html.noshadow :is(.page,#thumbs .tp,.menu,.pop,#dock,#colorRail,#paper,#solPanel,#aiSheet,#timerBox,#lensBar,#toast,#tip,.abox,.aiNote,#empty,#dockHandle,#fab,#toolsMenu){box-shadow:none!important}
+html.noshadow *{text-shadow:none!important}
+html.noblur .bPanel{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,253,247,.9)}
+html.night.nightfull .page,html.night.nightfull #thumbs .tp{filter:invert(.92) hue-rotate(180deg)}
+html.night.nightlite .page,html.night.nightlite #thumbs .tp{filter:brightness(.8)}
+html.nohlblend .inkLive,html.nohlblend .page svg [style*="multiply"]{mix-blend-mode:normal!important}
+#settings .spane[data-pane="opt"] .srow{flex-direction:column;align-items:stretch;gap:6px}
+#settings .spane[data-pane="opt"] .srow small{max-width:none}
+#settings .spane[data-pane="opt"] .srow .seg{flex-wrap:wrap;justify-content:flex-start;align-self:flex-start}
+#settings .spane[data-pane="opt"] .srow:last-child{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
 </style>
 <script>
 /* Kilit modu + donma koruması (yapay zekâ kodlarına dokunmaz) */
@@ -4152,7 +4204,7 @@ html.soft #slideMode .spanBadge{background:#5563e0}
 #toolsMenu .agrid #askBtn .tl{position:relative;z-index:1}
 #toolsMenu .agrid #askBtn.active{border-color:#fff;outline:2px solid #2b2a26}
 @media (prefers-reduced-motion:reduce){#toolsMenu .agrid #askBtn,#toolsMenu .agrid #askBtn::after,#toolsMenu .agrid #askBtn svg{animation:none}}
-html.lite #toolsMenu .agrid #askBtn,html.lite #toolsMenu .agrid #askBtn::after,html.lite #toolsMenu .agrid #askBtn svg{animation:none}
+html.lite:not(.fxanim) #toolsMenu .agrid #askBtn,html.lite:not(.fxanim) #toolsMenu .agrid #askBtn::after,html.lite:not(.fxanim) #toolsMenu .agrid #askBtn svg{animation:none}
 #empty #aiRow button svg{width:20px;height:20px;margin-right:6px;flex:none}
 #notesCount:not(:empty){margin-left:6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
 
@@ -4197,7 +4249,7 @@ html.lite #toolsMenu .agrid #askBtn,html.lite #toolsMenu .agrid #askBtn::after,h
 html.night .aiNote{background:linear-gradient(180deg,#4a432a,#3d371f);border-color:rgba(212,165,52,.5);color:#f3ead0}
 html.night .aiNote .nHead{background:rgba(212,165,52,.22);color:#f0d27a}
 html.night .aiNote .nHead button{color:#f0d27a}
-html.lite .aiNote{animation:none}
+html.lite:not(.fxanim) .aiNote{animation:none}
 </style>
 
 <script id="aiNotes">
@@ -4469,23 +4521,25 @@ html.lite .aiNote{animation:none}
 #devUpList .duI span{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--muted)}
 #devUp footer{flex:none;padding:12px 22px 18px}
 #devUp footer .big{width:100%;height:52px;font-size:18px}
-#devUpHero{position:relative;overflow:hidden;margin:6px 0 12px;padding:18px 18px 16px;border-radius:18px;color:#fff;
+.devHero{position:relative;overflow:hidden;margin:6px 0 12px;padding:18px 18px 16px;border-radius:18px;color:#fff;
   background:linear-gradient(120deg,#7c4dff,#4f9dff 55%,#e040fb);background-size:200% 200%;animation:devFlow 7s ease-in-out infinite,devGlow 2.8s ease-in-out infinite}
-#devUpHero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:devShine 3.6s ease-in-out infinite}
-#devUpHero .hBadge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.25);font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.8px}
-#devUpHero .hBadge svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#devUpHero h3{position:relative;z-index:1;margin:10px 0 6px;font:800 26px/1.15 Inter,system-ui,sans-serif}
-#devUpHero p{position:relative;z-index:1;margin:0 0 10px;font-size:15px;line-height:1.5;opacity:.97}
-#devUpHero ul{position:relative;z-index:1;margin:0;padding:0;list-style:none;display:grid;gap:7px}
-#devUpHero li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4}
-#devUpHero li::before{content:"\2713";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-weight:800;font-size:12px}
+.devHero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:devShine 3.6s ease-in-out infinite}
+.devHero.opt{background:linear-gradient(120deg,#00b86b,#00bcd4 55%,#4f9dff);background-size:200% 200%}
+.devHero.ai{background:linear-gradient(120deg,#7c4dff,#4f9dff 55%,#e040fb);background-size:200% 200%;box-shadow:0 0 0 2px rgba(124,77,255,.35)}
+.devHero .hBadge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.25);font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.8px}
+.devHero .hBadge svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.devHero h3{position:relative;z-index:1;margin:10px 0 6px;font:800 26px/1.15 Inter,system-ui,sans-serif}
+.devHero p{position:relative;z-index:1;margin:0 0 10px;font-size:15px;line-height:1.5;opacity:.97}
+.devHero ul{position:relative;z-index:1;margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.devHero li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4}
+.devHero li::before{content:"\2713";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-weight:800;font-size:12px}
 @keyframes devFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes devGlow{0%,100%{box-shadow:0 4px 14px rgba(124,77,255,.35)}50%{box-shadow:0 4px 24px rgba(124,77,255,.75)}}
 @keyframes devShine{0%,55%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
-@media (prefers-reduced-motion:reduce){#devUpHero,#devUpHero::after{animation:none}}
-html.lite #devUpHero,html.lite #devUpHero::after{animation:none}
+@media (prefers-reduced-motion:reduce){.devHero,.devHero::after{animation:none}}
+html.lite:not(.fxanim) .devHero,html.lite:not(.fxanim) .devHero::after{animation:none}
 html.night #devUp .abox{background:#1f242c}
-html.lite #devUp .abox{animation:none}
+html.lite:not(.fxanim) #devUp .abox{animation:none}
 </style>
 <script id="devUpdate">
 /* =====================  GİRİŞTE: DEV UPDATE!  =====================
@@ -4493,11 +4547,17 @@ html.lite #devUp .abox{animation:none}
    Her açılışta görünsün istersen SHOW_ALWAYS = true yap. */
 (function(){
   'use strict';
-  const DEV_VER = 'dev-6-6b', DEV_KEY = 'tm_dev_update', SHOW_ALWAYS = false;
+  const DEV_VER = 'dev-7', DEV_KEY = 'tm_dev_update', SHOW_ALWAYS = true;
   try { if(!SHOW_ALWAYS && lsGet(DEV_KEY) === DEV_VER) return; } catch(_) {}
   const en = window.LANG === 'en';
   /* [başlık TR, açıklama TR, başlık EN, açıklama EN] */
   const ITEMS = [
+    ['Özel süre', 'Süre menüsündeki "Özel…" ile istediğin dakika ve saniyeyi yaz. Geri sayım sırasında −1 / +1 tuşlarıyla süreyi değiştirebilirsin.',
+     'Custom timer', 'Use "Custom…" in the timer menu to type any minutes and seconds. While counting down, change the time with the −1 / +1 buttons.'],
+    ['Gece modu düzeltmeleri', 'Kronometre, süre menüsü ve yapay zeka düğmelerindeki bozuk renkler düzeltildi.',
+     'Night mode fixes', 'Broken colors on the timer, the timer menu and the AI buttons were fixed.'],
+    ['Uygulama olarak kur', 'Chromium ya da Chrome\'da adres çubuğundaki "Yükle" ile masaüstüne kurabilirsin. İnternet olmadan da açılır.',
+     'Install as an app', 'Use "Install" in the Chromium or Chrome address bar to add it to your desktop. It also opens without internet.'],
     ['Odak Blur (Perde\'nin yerine)', 'Seçtiğin alan net kalır, sayfanın geri kalanı bulanıklaşır. Alan sayfayla birlikte kayar ve yakınlaşır.',
      'Focus Blur (replaces Curtain)', 'The area you pick stays sharp and the rest of the page blurs. The area moves and zooms with the page.'],
     ['Büyüteç', 'Sayfanın bir bölümünü büyütür; "Taşı" ile sürükle, +/− ile yakınlaştır.',
@@ -4525,22 +4585,36 @@ html.lite #devUp .abox{animation:none}
   const sub = document.createElement('p'); sub.textContent = en ? 'What\'s new' : 'Yeni neler var?';
   head.append(h, sub);
   const list = document.createElement('div'); list.id = 'devUpList';
-  const HERO = {
-    tr: {badge:'YENİ · YAPAY ZEKA', title:'Yapay zekaya soru sor',
-      text:'Artık tahtadan yapay zekaya istediğin soruyu yazabilirsin. Cevap, uzunluğuna göre boyutlanan (en fazla A4) bir not kâğıdı olarak ekrana düşer.',
-      pts:['Notu sürükleyip istediğin yere koy, A− / A+ ile yazıyı küçült ya da büyüt.',
-           'Her cevap otomatik "Notlarım"a kaydolur: istediğin zaman tekrar aç, kopyala ya da sil.',
-           '"Soruyu çöz" ve "Kontrol et" ile birlikte artık 3 yapay zeka aracın var.',
-           'Ana ekrandaki "Yapay zekaya sor" tuşundan ya da Araçlar > Yapay zeka > "Soru sor"dan aç.']},
-    en: {badge:'NEW · AI', title:'Ask the AI',
-      text:'You can now type any question to the AI right on the board. The answer appears as a note that sizes itself to its length (up to A4).',
-      pts:['Drag the note anywhere and use A− / A+ to shrink or enlarge the text.',
-           'Every answer is saved to "My notes" automatically: reopen, copy or delete it any time.',
-           'Together with "Solve" and "Check" you now have 3 AI tools.',
-           'Open it from the "Ask AI" button on the start screen or Tools > AI > "Ask AI".']}
-  };
-  {
-    const H = en ? HERO.en : HERO.tr, card = document.createElement('div'); card.id = 'devUpHero';
+  const HEROES = [
+    {cls:'ai',
+      tr:{badge:'YENİ · YAPAY ZEKA', title:'Yapay zeka araçları yenilendi',
+        text:'Soru çözme, çözüm kontrolü ve soru sorma artık daha rahat ve daha net.',
+        pts:['"Soruyu çöz" cevabı sağdaki Çözüm panelinde, adım adım ve gerekirse şekliyle açılıyor. A− / A+ ile yazıyı büyüt.',
+             '"Çözümümü kontrol et" sadeleşti: "Daha açık ipucu" kalktı, gerekince "Çözümü göster" var.',
+             '"Yapay zekaya sor" ile istediğin soruyu yaz; cevap bir not kâğıdı olarak düşer ve "Notlarım"a kaydolur.',
+             'Üç araç da Araçlar > Yapay zeka bölümünde: Soruyu çöz, Kontrol et, Soru sor.']},
+      en:{badge:'NEW · AI', title:'AI tools, renewed',
+        text:'Solving, checking and asking are now easier and clearer.',
+        pts:['The "Solve" answer opens in the Solution panel on the right, step by step and with a figure when needed. Resize the text with A− / A+.',
+             '"Check my solution" is simpler: "Clearer hint" is gone, and "Show solution" is there when you need it.',
+             'Use "Ask AI" to type any question; the answer appears as a note and is saved to "My notes".',
+             'All three tools are under Tools > AI: Solve, Check, Ask.']}},
+    {cls:'opt',
+      tr:{badge:'YENİ · OPTİMİZASYON', title:'Zayıf tahtalar için optimizasyon',
+        text:'Ayarlar > Optimizasyon sekmesinde bellek ve ekran kartını en çok yoran şeyleri tek tek açıp kapatabilirsin.',
+        pts:['Animasyon, gölge ve bulanıklığı ayrı ayrı kapat.',
+             'Gece modunda sayfa ters çevirme yerine hafif karartmayı seç.',
+             'Sayfa netliğini ve bellekte tutulan sayfa sayısını düşür.',
+             '"Belleği şimdi boşalt" ya da "En hafif ayar" ile tek dokunuşta rahatla.']},
+      en:{badge:'NEW · OPTIMIZATION', title:'Optimization for weak boards',
+        text:'In Settings > Optimization you can switch off, one by one, the things that strain memory and the graphics card the most.',
+        pts:['Turn off animations, shadows and blur separately.',
+             'In night mode, pick a light dimming instead of inverting the page.',
+             'Lower page sharpness and the number of pages kept in memory.',
+             'Use "Free memory now" or "Lightest setting" for one-tap relief.']}}
+  ];
+  HEROES.forEach(H0 => {
+    const H = en ? H0.en : H0.tr, card = document.createElement('div'); card.className = 'devHero ' + H0.cls;
     const bd = document.createElement('span'); bd.className = 'hBadge';
     bd.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg>';
     bd.appendChild(document.createTextNode(H.badge));
@@ -4548,7 +4622,7 @@ html.lite #devUp .abox{animation:none}
     const p = document.createElement('p'); p.textContent = H.text;
     const ul = document.createElement('ul'); H.pts.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
     card.append(bd, t, p, ul); list.appendChild(card);
-  }
+  });
   ITEMS.forEach(it => {
     const row = document.createElement('div'); row.className = 'duI';
     const t = document.createElement('b'); t.textContent = en ? it[2] : it[0];
@@ -4569,6 +4643,9 @@ html.lite #devUp .abox{animation:none}
   el.addEventListener('pointerdown', e => { if(e.target === el) close(); });
   setTimeout(() => { el.classList.add('show'); document.addEventListener('keydown', onKey); ok.focus(); }, 350);
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 </script>
 </body>
 </html>
