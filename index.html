@@ -307,7 +307,7 @@
   .pop.show{animation:riseC .16s var(--ease)}
   #focusBar.show{animation:rise .16s var(--ease)}
   #pagesPanel.show,#lock.show{animation:fadein .14s ease}
-  #fab svg,#hintMore{animation:pop .18s var(--ease)}
+  #fab svg{animation:pop .18s var(--ease)}
   .menu.open .tool:not(.active),.menu.open .sw:not(.active){animation:tin .16s var(--ease) backwards}
   .menu.open .tool:nth-child(even):not(.active){animation-delay:.025s}
   .menu.open .sw:nth-child(even):not(.active){animation-delay:.02s}
@@ -786,7 +786,7 @@
   <div id="keyRow"><input id="keyInput" type="password" placeholder="Gemini API anahtarı (AIza... ile başlar)" autocomplete="off"><button class="big" id="keySave">Kaydet</button></div>
   <img id="aiImg" alt="Seçilen alan" hidden>
   <div id="aiAnswer"></div>
-  <div id="aiActions"><button id="hintMore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Daha açık ipucu</button><button id="hintFull">Çözümü göster</button></div>
+  <div id="aiActions"><button id="hintFull">Çözümü göster</button></div>
   <div id="aiQuota"></div>
 </div>
 <aside id="solPanel" aria-label="Çözüm">
@@ -808,12 +808,12 @@
 <div class="bPanel" data-s="t"></div><div class="bPanel" data-s="b"></div><div class="bPanel" data-s="l"></div><div class="bPanel" data-s="r"></div>
 <div id="blurWin"><i data-e="n"></i><i data-e="s"></i><i data-e="w"></i><i data-e="e"></i><i data-e="nw"></i><i data-e="ne"></i><i data-e="sw"></i><i data-e="se"></i>
   <div id="blurBar"><button type="button" id="blurMove" title="Alanı taşı" aria-label="Alanı taşı"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Taşı</button><button type="button" id="blurMinus" title="Daha az bulanık" aria-label="Daha az bulanık">&minus;</button><span id="blurLv"></span><button type="button" id="blurPlus" title="Daha çok bulanık" aria-label="Daha çok bulanık">+</button><button type="button" id="blurRe" title="Yeni alan seç" aria-label="Yeni alan seç"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v13a2 2 0 002 2h13M3 6h13a2 2 0 012 2v13"/></svg></button><button type="button" id="blurOff" title="Blur'u kapat" aria-label="Blur'u kapat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-<div id="timerBox"><span id="timerText">00:00</span><button id="timerPlay" aria-label="Başlat / durdur"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" style="stroke-width:3.2"/></svg></button></div>
+<div id="timerBox"><button id="tmMinus" aria-label="1 dakika azalt">−1</button><span id="timerText">00:00</span><button id="tmPlus" aria-label="1 dakika artır">+1</button><button id="timerPlay" aria-label="Başlat / durdur"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" style="stroke-width:3.2"/></svg></button></div>
 <nav id="dock"></nav>
 <div id="lens"><canvas id="lensCv"></canvas><div id="lensBar"><button type="button" id="lensMove" title="Büyüteci taşı" aria-label="Büyüteci taşı"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Taşı</button><button type="button" id="lensMinus" aria-label="Küçült">&minus;</button><span id="lensZ"></span><button type="button" id="lensPlus" aria-label="Büyüt">+</button><button type="button" id="lensOff" aria-label="Büyüteci kapat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <button id="dockHandle" title="Alt çubuğu aç" aria-label="Alt çubuğu aç" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <div id="addPop" class="pop"><button data-blank="plain"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/></svg>Boş sayfa</button><button data-blank="grid"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>Kareli</button><button data-blank="lines"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Çizgili</button></div>
-<div id="timePop" class="pop"><button data-min="0">Kronometre</button><button data-min="1">1 dk</button><button data-min="2">2 dk</button><button data-min="5">5 dk</button><button data-min="10">10 dk</button><button data-min="20">20 dk</button><button data-min="40">40 dk</button></div>
+<div id="timePop" class="pop"><button data-min="0">Kronometre</button><button data-min="1">1 dk</button><button data-min="2">2 dk</button><button data-min="5">5 dk</button><button data-min="10">10 dk</button><button data-min="20">20 dk</button><button data-min="40">40 dk</button><button id="ctOpen" type="button">Özel…</button><div id="customTime"><input id="ctMin" type="number" inputmode="numeric" min="0" max="999" value="3" aria-label="Dakika"><span>dk</span><input id="ctSec" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Saniye"><span>sn</span><button id="ctGo" type="button">Başlat</button></div></div>
 <div id="clearAllPop" class="pop"><button id="clearAllYes" style="background:#b71c1c;color:#fff">Tüm sayfalardaki çizimleri sil</button><button id="clearAllNo">Vazgeç</button></div>
 <div id="clearPop" class="pop"><button id="clearYes" style="background:#b71c1c">Bu sayfadaki tüm çizimleri sil</button><button id="clearNo">Vazgeç</button></div>
 <div id="pagesPanel"><header><b style="flex:1">Sayfalar</b><input id="gotoInput" type="number" min="1" inputmode="numeric" placeholder="Sayfa no"><button class="btn" id="gotoBtn">Git</button><button class="btn" id="pagesClose">Kapat</button></header><div id="thumbs"></div></div>
@@ -2325,7 +2325,7 @@ async function cropAndAsk(p, r){
   $('aiImg').src = dataUrl; $('aiImg').hidden = false;
   $('aiActions').classList.remove('show'); lastCheck = null;
   $('aiSheet').classList.add('open');
-  askGemini(dataUrl.split(',')[1]);
+  askGemini(dataUrl.split(',')[1], p, r);
 }
 
 /* ---- Günlük hak (bu cihaz) ---- */
@@ -2388,12 +2388,10 @@ async function runCheck(hint){
     const verdict = {dogru:'Sonuç: Çözümün doğru görünüyor.', hatali:'Sonuç: Çözümünde bir hata var.', belirsiz:'Sonuç: Emin olamadım.'}[j.verdict] || '';
     let txt = verdict + '\n\n' + cleanAI(j.text || '');
     setRich(out, txt.trim());
-    $('hintMore').style.display = (hint < 3 && j.verdict !== 'dogru') ? '' : 'none';
-    $('hintFull').style.display = j.verdict !== 'dogru' ? '' : 'none';
+        $('hintFull').style.display = j.verdict !== 'dogru' ? '' : 'none';
     $('aiActions').classList.add('show');
   }catch(err){ out.textContent = 'Hata: ' + err.message; }
 }
-$('hintMore').onclick = () => lastCheck && runCheck(Math.min(3, lastCheck.hint + 1));
 /* =====================  ÇÖZÜM PANELİ  ===================== */
 const BOARD_FONT = "'Patrick Hand','Segoe Print','Comic Sans MS',cursive";
 const escXml = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -2500,7 +2498,7 @@ async function showSolution(){
     if(c !== lastCheck || !pages.includes(c.p)) return;
     const text = cleanAI(j.text || '').trim();
     setRich(out, text || 'Cevap üretilemedi.');
-    $('hintMore').style.display = $('hintFull').style.display = 'none';
+    $('hintFull').style.display = 'none';
     $('aiActions').classList.add('show');
     if(!text) return;
     closeSolution(true);
@@ -2657,17 +2655,26 @@ $('focusSolve').onclick = () => { if(focus){ const f = focus; cropAndAsk(pages[f
 
 const getKey = () => { try { return localStorage.getItem('gemini_key') || ''; } catch(_) { return window.__gk || ''; } };
 const setKey = v => { try { localStorage.setItem('gemini_key', v); } catch(_) { window.__gk = v; } };
-let lastB64 = null;
+let lastB64 = null, lastAskCtx = null;
 
-async function askGemini(b64){
-  lastB64 = b64;
+/* "Soruyu çöz" cevabı sağdaki çözüm paneline (şekilli) yerleştirilir */
+function presentSolution(text, fig, p, r){
+  closeSolution(true);
+  fillSolution(text, fig);
+  solution = {p, rect:r};
+  openSolution();
+}
+async function askGemini(b64, p, r){
+  lastB64 = b64; if(p){ lastAskCtx = {p, r}; } else if(lastAskCtx){ p = lastAskCtx.p; r = lastAskCtx.r; }
   const out = $('aiAnswer');
   if(WORKER_URL){
     $('keyRow').style.display = 'none';
     out.innerHTML = '<span class="spin"></span>Yapay zeka inceliyor…';
     try{
-      const j = await callAI({image:b64, mode:'ask'});
-      setRich(out, cleanAI(j.text || '') || 'Cevap üretilemedi.');
+      const j = await callAI({image:b64, mode:'solve'});
+      const text = cleanAI(j.text || '').trim();
+      if(text && p && pages.includes(p)) presentSolution(text, cleanFig(j.figure), p, r);
+      else setRich(out, text || 'Cevap üretilemedi.');
     }catch(err){ out.textContent = 'Hata: ' + err.message; }
     return;
   }
@@ -2683,7 +2690,9 @@ async function askGemini(b64){
     });
     const j = await res.json();
     if(!res.ok) throw new Error(j.error && j.error.message || res.statusText);
-    setRich(out, cleanAI((j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('')) || 'Cevap üretilemedi.');
+    const gText = cleanAI((j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('')).trim();
+    if(gText && p && pages.includes(p)) presentSolution(gText, null, p, r);
+    else setRich(out, gText || 'Cevap üretilemedi.');
   }catch(err){
     out.textContent = 'Hata: ' + err.message;
     if(/api key|permission|unauthenticated|403|401/i.test(err.message)){
@@ -3201,8 +3210,16 @@ function tick(){
   $('timerText').textContent = String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0');
   const done = !!tm.base && el >= tm.base;
   $('timerBox').classList.toggle('done', done);
+  $('tmMinus').hidden = $('tmPlus').hidden = !tm.base;
   if(done && !tm.rang){ tm.rang = true; tm.run = false; tm.acc = tm.base; beep(); }
   $('timerPlay').innerHTML = tm.run ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" style="stroke-width:3.2"/></svg>' : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" style="fill:currentColor"/></svg>';
+}
+function adjTimer(ms){
+  if(!tm.base) return;
+  tm.base = Math.max(60000, tm.base + ms);
+  const el = tm.acc + (tm.run ? Date.now() - tm.from : 0);
+  if(tm.rang && el < tm.base){ tm.rang = false; tm.acc = Math.min(tm.acc, tm.base - 1000); }
+  tick();
 }
 function startTimer(min){
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -3211,7 +3228,20 @@ function startTimer(min){
   clearInterval(tm.id); tm.id = setInterval(tick, 200);
   $('timerBox').classList.add('show'); pick = {k:'timer'}; sel = null; pages.forEach((_,j)=>render(j)); tick();
 }
-$('timePop').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ closePops(); startTimer(+b.dataset.min); } });
+$('timePop').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.id === 'ctOpen'){ $('timePop').classList.toggle('custom'); if($('timePop').classList.contains('custom')){ $('ctMin').focus(); $('ctMin').select(); } return; }
+  if(b.id === 'ctGo'){
+    const m = Math.max(0, Math.min(999, parseInt($('ctMin').value, 10) || 0)), sc = Math.max(0, Math.min(59, parseInt($('ctSec').value, 10) || 0));
+    if(!m && !sc){ toast('Süreyi gir'); return; }
+    closePops(); $('timePop').classList.remove('custom'); startTimer(m + sc/60); return;
+  }
+  if(b.dataset.min == null) return;
+  closePops(); startTimer(+b.dataset.min);
+});
+$('customTime').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('ctGo').click(); } });
+$('tmMinus').onclick = () => adjTimer(-60000);
+$('tmPlus').onclick = () => adjTimer(60000);
 $('timerPlay').onclick = () => {
   if(tm.run){ tm.acc += Date.now() - tm.from; tm.run = false; }
   else { if(tm.rang){ tm.acc = 0; tm.rang = false; } tm.from = Date.now(); tm.run = true; }
@@ -3467,7 +3497,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
   'Bu uygulamayı telefonda kullanmak için izin gerekir. Sana verilen kodu gir.':'Permission is required to use this app on a phone. Enter the code you were given.','Giriş':'Enter',
   'Yapay Zeka (Gemini)':'AI (Gemini)','Kapat':'Close','Kaydet':'Save','Seçilen alan':'Selected area',
   'Daha açık ipucu':'Clearer hint','Çözümü göster':'Show solution','Çözüm hazırlanıyor…':'Preparing the solution…','Çözüm':'Solution','Çözümü aç':'Open solution','✕ Kapat':'✕ Close','İşaretleri sil':'Clear marks',
-  'Boş sayfa':'Blank page','Düz':'Plain','Kareli':'Grid','Çizgili':'Lined','Kronometre':'Stopwatch',
+  'Boş sayfa':'Blank page','Düz':'Plain','Kareli':'Grid','Çizgili':'Lined','Kronometre':'Stopwatch','Özel…':'Custom…','dk':'min','sn':'sec','Başlat':'Start',
   'Bu sayfadaki tüm çizimleri sil':'Delete all drawings on this page','Vazgeç':'Cancel','Git':'Go',
   'Dosya seç':'Choose file','PDF ya da fotoğraf aç':'Open a PDF or photo',
   'Sol üstten':'Press the','tuşuna bas ya da dosyayı buraya sürükle. Birden fazla fotoğraf seçersen sayfa sayfa dizilir.':'button at the top left or drag a file here. If you pick several photos, they are laid out page by page.',
@@ -3763,7 +3793,7 @@ window.__app = {loadFiles, addBlank, get pages(){ return pages; }, get zoom(){ r
     if(b.closest('#settings .seg')) return ['option',index(b)];
     if(b.classList.contains('sw')) return ['color',index(b)];
     if(id==='mathToggle') return [b.getAttribute('aria-pressed')==='true'?'off':'on'];
-    if(id==='aiBtn'||id==='checkBtn'||id==='focusSolve'||id==='hintMore'||id==='hintFull') return ['ai'];
+    if(id==='aiBtn'||id==='checkBtn'||id==='focusSolve'||id==='hintFull') return ['ai'];
     if(b.classList.contains('tool')) return ['tool'];
     if(k==='undo') return ['undo'];
     if(k==='redo') return ['redo'];
@@ -3832,6 +3862,26 @@ html.night .sol-step{background:#262e3f;color:#e9eefc;box-shadow:none}
 html.night .sol-step.answer{background:#1d3b2a;border-color:#3fb36d;color:#d4f5df}
 html.night .sol-step b{background:#3d6fe0}
 html.night .sol-note{color:#e9eefc}
+
+/* ---------- Süre: özel geri sayım ---------- */
+#timerBox button[hidden]{display:none}
+#timerBox #tmMinus,#timerBox #tmPlus{width:40px;font-weight:700;font-size:15px}
+#customTime{display:none;width:100%;align-items:center;justify-content:center;gap:6px;flex-basis:100%}
+#timePop.custom #customTime{display:flex}
+#customTime input{width:78px;height:46px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
+#customTime span{font-weight:600;color:var(--muted)}
+#customTime #ctGo{background:var(--accent);color:#fff;border-color:transparent;font-weight:700}
+
+/* ---------- Gece modu düzeltmeleri: açık renkli sabit zeminler ---------- */
+html.night .pop button,html.night #timerBox button,html.night #aiActions button{background:#2a303a;color:var(--text);border-color:rgba(255,255,255,.2)}
+html.night .pop button:active,html.night #timerBox button:active,html.night #aiActions button:active,html.night .btn:active,html.night #dock button:active{background:#394150}
+html.night #customTime input{background:#14171c;color:var(--text)}
+html.night .pop #ctGo,html.night #customTime #ctGo{background:var(--accent);color:#fff;border-color:transparent}
+html.night #timerBox{background:#1f242c;color:var(--text)}
+html.night #timerBox.done{background:#b71c1c;color:#fff}
+html.night #qaDlg .abox,html.night #notesPanel .abox{background:#1f242c}
+html.night #qaText{background:#14171c;color:var(--text)}
+html.night #pagesPanel input{background:#2a303a;color:var(--text)}
 </style>
 <script>
 /* Kilit modu + donma koruması (yapay zekâ kodlarına dokunmaz) */
